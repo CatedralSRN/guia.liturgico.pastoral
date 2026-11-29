@@ -1,0 +1,1458 @@
+/* Stylesheet do Guia Litúrgico do Batismo */
+
+:root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter: warm ivory/parchment + bright leaf) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules (Burnished brass / dourado queimado) */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents (Midnight navy / azul-noturno) */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Derived surface mixes */
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --highlight-parents: color-mix(in srgb, var(--primary-container) 75%, var(--surface-container-low));
+      --highlight-godparents: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --highlight-all: color-mix(in srgb, var(--outline) 14%, var(--surface-container-low));
+      --done-tint: color-mix(in srgb, var(--positive) 10%, var(--surface-container-low));
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-border: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Title Band (Charter Treatment 1 & 2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-thick);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass-on-navy);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 22ch;
+    }
+
+    .title-band .lede {
+      color: var(--lede-on-navy);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.58;
+      max-width: 62ch;
+      margin: 0 0 var(--space-xl) 0;
+    }
+
+    .title-epigraph {
+      border-top: 1px solid var(--outline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .title-epigraph blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.125rem;
+      color: var(--on-primary);
+    }
+
+    .title-epigraph cite {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass-on-navy);
+    }
+
+    .title-band :focus-visible {
+      outline-color: var(--on-primary);
+    }
+
+    /* Section Index Navigation */
+    .chapter-nav {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+
+    .chapter-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-sm) calc(var(--space-lg) + var(--space-lg));
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-xl);
+      align-items: center;
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-link:hover,
+    .chapter-link.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) calc(var(--space-lg) + var(--space-lg)) var(--space-3xl);
+    }
+
+    .section-block {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-3xl);
+    }
+
+    /* Section Head (Charter Treatment 5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Prose typography */
+    .prose {
+      max-width: 65ch;
+    }
+
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    /* Intro Grid & Figure Cards (Charter Treatments 3 & 4) */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .figure-delta {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Editorial Quote / Citation Callout */
+    .liturgical-quote {
+      border-left: var(--brass-rule);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 60ch;
+    }
+
+    .liturgical-quote p {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .liturgical-quote footer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+
+    /* Buttons (Charter) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-surface);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: var(--navy-border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-subtle {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline);
+    }
+
+    .btn-subtle:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input,
+    .text-area {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .text-area {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .text-input:focus,
+    .text-area:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* =========================================
+       SEÇÃO 1: RITUAL LITÚRGICO LAYOUT
+       ========================================= */
+    .ritual-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .ritual-rail {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .rail-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .rail-card h3 {
+      margin-top: 0;
+      font-size: 1.0625rem;
+    }
+
+    .role-filter-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    .role-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .role-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .role-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .step-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-nav-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-align: left;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-nav-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .step-nav-btn.is-current {
+      background-color: var(--primary-container);
+      color: var(--primary);
+      font-weight: 600;
+      border-left: 3px solid var(--outline);
+    }
+
+    .step-nav-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      min-width: 1.5rem;
+    }
+
+    .step-nav-btn.is-done .step-nav-check {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .mode-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .step-pager {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .step-pager.is-visible {
+      display: flex;
+    }
+
+    /* Ritual Stages */
+    .ritual-stage {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-xl);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .ritual-stage.is-hidden-in-focus {
+      display: none;
+    }
+
+    .ritual-stage.is-completed {
+      background-color: var(--done-tint);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stage-number {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .stage-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      color: var(--on-surface);
+    }
+
+    .stage-place {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .stage-done-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-done-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .stage-done-btn[aria-pressed="true"] {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Liturgical elements inside each stage */
+    .rubric {
+      font-style: italic;
+      color: var(--on-surface-variant);
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-md);
+      margin: var(--space-md) 0;
+      font-size: 0.96875rem;
+    }
+
+    .sub-moment-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+
+    .dialogue-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .speech {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .speech-speaker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .speech-text {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .speech-response .speech-text {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .speech-prayer {
+      background-color: var(--background);
+      border-left: 2px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .speech-prayer .speech-text {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.68;
+      white-space: pre-line;
+    }
+
+    .child-name-token {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--primary);
+      border-bottom: 1px solid var(--outline);
+      padding: 0 2px;
+    }
+
+    /* Role spotlight states */
+    .ritual-flow[data-role-filter="pais"] .speech[data-role="pais"],
+    .ritual-flow[data-role-filter="pais"] .speech[data-role="pais-padrinhos"] {
+      background-color: var(--highlight-parents);
+      border-left-color: var(--primary);
+    }
+
+    .ritual-flow[data-role-filter="padrinhos"] .speech[data-role="padrinhos"],
+    .ritual-flow[data-role-filter="padrinhos"] .speech[data-role="pais-padrinhos"] {
+      background-color: var(--highlight-godparents);
+      border-left-color: var(--secondary);
+    }
+
+    .ritual-flow[data-role-filter="todos"] .speech[data-role="todos"] {
+      background-color: var(--highlight-all);
+      border-left-color: var(--outline);
+    }
+
+    .litany-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .litany-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-bottom: var(--hairline);
+    }
+
+    .litany-saint {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .litany-reply {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .essential-formula {
+      background-color: var(--primary-container);
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .essential-formula .speech-speaker {
+      color: var(--primary);
+    }
+
+    .essential-formula .speech-text {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--primary);
+    }
+
+    /* =========================================
+       SEÇÃO 2: TEOLOGIA DOS SÍMBOLOS
+       ========================================= */
+    .symbols-explorer {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .symbol-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .symbol-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid transparent;
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .symbol-tab-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .symbol-tab-btn[aria-selected="true"] {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+      border-left: 3px solid var(--primary);
+      box-shadow: var(--leaf-underline);
+    }
+
+    .symbol-icon-box {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .symbol-tab-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .symbol-tab-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .symbol-tab-sub {
+      font-size: 0.78125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .symbol-detail-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .symbol-detail-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .symbol-emblem-large {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--primary);
+    }
+
+    .symbol-detail-header h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.625rem;
+    }
+
+    .symbol-tag {
+      display: inline-block;
+      border: 1px solid var(--outline);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .symbol-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .symbol-fact-item h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .symbol-fact-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Compact summary table of all 5 symbols so all remain scannable */
+    .charter-table-wrap {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+    }
+
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+
+    .charter-table thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    .charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .charter-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .charter-table .num-col {
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Theology Dialogue Cards (Pastoralis Actio) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .theology-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .theology-card h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .theology-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* =========================================
+       SEÇÃO 3: GUIA DO CORAÇÃO
+       ========================================= */
+    .heart-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .mission-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .mission-item {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      align-items: baseline;
+    }
+
+    .mission-num {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+
+    .mission-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .mission-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Journal / Dialogue reflection panel */
+    .reflection-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-xl);
+      border-radius: var(--rounded-lg);
+    }
+
+    .prompt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .prompt-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .prompt-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .prompt-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .save-status {
+      font-size: 0.8125rem;
+      color: var(--positive);
+      font-weight: 500;
+      min-height: 1.25rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* =========================================
+       SEÇÃO 4: REPOSITÓRIO PASTORAL & FAQ
+       ========================================= */
+    .pastoral-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .checklist-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .checklist-header h3 {
+      margin: 0;
+    }
+
+    .checklist-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .check-item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-item-label:hover {
+      background-color: var(--background);
+    }
+
+    .check-item-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .check-item-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .check-item-label input:checked + .check-item-text {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    /* Godparent Eligibility Checker */
+    .eligibility-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .eligibility-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+    }
+
+    .eligibility-result {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+      font-size: 0.9375rem;
+    }
+
+    .eligibility-result.is-eligible {
+      border-left-color: var(--positive);
+      background-color: var(--done-tint);
+    }
+
+    .eligibility-result.is-ineligible {
+      border-left-color: var(--error);
+      background-color: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+    }
+
+    /* Accordions for FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--brass-rule);
+    }
+
+    .faq-item {
+      border-bottom: var(--hairline);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      min-height: 52px;
+      padding: var(--space-md) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:hover {
+      color: var(--primary);
+    }
+
+    .faq-marker {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      color: var(--tertiary);
+      flex-shrink: 0;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .faq-item[open] .faq-marker {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      padding: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+    }
+
+    /* Footer */
+    .page-footer {
+      background-color: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) calc(var(--space-lg) + var(--space-lg));
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .footer-inner h3 {
+      margin-top: 0;
+      font-size: 1.0625rem;
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .source-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .overview-grid,
+      .ritual-layout,
+      .symbols-explorer,
+      .heart-split,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .ritual-rail {
+        position: static;
+        order: -1;
+      }
+
+      .footer-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+
+      .title-band-inner,
+      .chapter-nav-inner,
+      main,
+      .page-footer {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+
+      .figures-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ritual-stage,
+      .symbol-detail-panel,
+      .reflection-box {
+        padding: var(--space-lg) var(--space-md);
+      }
+
+      .role-filter-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .chapter-nav,
+      .ritual-rail,
+      .mode-bar,
+      .step-pager,
+      .footer-actions {
+        display: none !important;
+      }
+      .ritual-layout {
+        grid-template-columns: 1fr;
+      }
+      .ritual-stage.is-hidden-in-focus {
+        display: block !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
