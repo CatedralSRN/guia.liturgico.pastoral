@@ -227,17 +227,31 @@
     function setupScrollSpyAndReveals() {
       document.documentElement.classList.add(`js-reveal`);
       const reveals = document.querySelectorAll(`.reveal-item`);
+      let revealObs = null;
+
+      function revealPassedItems() {
+        reveals.forEach(function (el) {
+          if (el.getBoundingClientRect().bottom <= 0) {
+            el.classList.add(`is-visible`);
+            if (revealObs) revealObs.unobserve(el);
+          }
+        });
+      }
 
       if (typeof IntersectionObserver !== 'undefined') {
-        const revealObs = new IntersectionObserver(function (entries) {
+        revealObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               entry.target.classList.add(`is-visible`);
               revealObs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08 });
+        }, { threshold: 0 });
         reveals.forEach(function (el) { revealObs.observe(el); });
+        revealPassedItems();
+        window.addEventListener(`pageshow`, function () {
+          window.requestAnimationFrame(revealPassedItems);
+        });
 
         const sections = [`paroquia`, `atendimento`, `celebracao`, `preparacao`, `simbolos`];
         const navObs = new IntersectionObserver(function (entries) {
