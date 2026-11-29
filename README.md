@@ -22,20 +22,32 @@ A página oferece:
 - navegação fixa na parte inferior em telas menores;
 - navegação superior em telas maiores;
 - checklist interativo durante a sessão;
+- seleção do formato do Batismo na página da celebração, com texto singular/plural e notas próprias para a Missa;
 - personalização dos dados desativada para preservar o uso como landing page.
+
+## Manutenção do roteiro da celebração
+
+Em `celebracao.html`, os painéis `data-format-panel` explicam cada formato. O conteúdo do rito usa pares `data-wording="multiple"` e `data-wording="single"`; mantenha cada par completo ao editar uma oração ou rubrica. Trechos `data-rite-only` distinguem a celebração fora da Missa da celebração integrada à Missa.
+
+Em `js/main.js`, `setRiteFormat`, `setMassWording` e `updateRiteWording` controlam a seleção e os textos exibidos. O rito na Missa também permite escolher se o texto se refere a uma ou várias crianças. O material é um roteiro de apoio e deve ser conferido com o Ritual aprovado e a equipe celebrativa.
 
 ## Imagens
 
-Coloque os arquivos em `images/` e use nomes descritivos em letras minúsculas, por exemplo:
+Os cabeçalhos das duas páginas usam atualmente os arquivos:
 
-- `diocese-logo.svg`;
-- `paroquia-logo.png`;
+- `images/brasao-diocese.png`;
+- `images/logo-catedral.png`.
+
+As imagens usam transparência real (canal alfa), e o CSS aplica um contorno branco ao redor da parte visível dos PNGs.
+
+Como os logos aparecem em espaços de 64 × 64 px, use PNGs com cerca de 512 px no lado maior para boa nitidez em telas de alta densidade. Mantendo as proporções aproximadas das imagens atuais, os tamanhos são 512 × 606 px para o brasão da Diocese e 512 × 485 px para o logo da Catedral. Deixe uma margem transparente discreta, cerca de 8% em cada lado, e preserve a proporção oficial do desenho. O texto alternativo deve continuar descrevendo cada marca.
+
+Para novos recursos, use nomes descritivos em letras minúsculas, por exemplo:
+
 - `batismo-agua.webp`;
 - `cirio-pascal.webp`.
 
-Use `SVG` para logotipos e `WebP` ou `JPEG` para fotografias. Preserve proporções originais e forneça texto alternativo em `alt`.
-
-Os espaços superiores já reservados no cabeçalho são os logotipos da Diocese e da Paróquia.
+Prefira `SVG` para logotipos vetoriais e `WebP` ou `JPEG` para fotografias. As imagens dos cabeçalhos usam `object-fit: contain` para não cortar brasões ou marcas.
 
 ## Alterar a ordem das seções
 

@@ -1,3 +1,9 @@
+    /*
+     * Shared interactions for index.html and celebracao.html.
+     * Each feature checks for its own page elements so both pages can use this file.
+     */
+
+    // Content for the two Lectio Divina panels, indexed by encounter and step.
     const LECTIO_DATA = {
       1: [
         `<strong>O que o texto diz?</strong> Jesus ressuscitado envia os onze discípulos com toda autoridade no céu e na terra: fazer discípulos entre todas as nações, batizá-los em nome do Pai, do Filho e do Espírito Santo e ensinar tudo o que ordenou, prometendo estar conosco todos os dias.`,
@@ -13,6 +19,7 @@
       ]
     };
 
+    // Illustration and explanatory text shown by the symbols explorer.
     const SYMBOLS_DATA = {
       agua: {
         kicker: `01 · Renascimento e Libertação`,
@@ -56,6 +63,7 @@
       }
     };
 
+    // Store current interface choices; values reset on reload until persistence is implemented.
     let appState = {
       riteIndex: 0,
       riteView: `full`,
@@ -66,9 +74,11 @@
     };
 
     async function persistState() {
+      // Persistence is intentionally disabled while the guide remains session-only.
       return;
     }
 
+    // Keep the selected rite moment, step buttons, and focused article in sync.
     function focusRiteMoment(idx, skipScroll) {
       const clamped = Math.max(0, Math.min(5, idx));
       appState.riteIndex = clamped;
@@ -92,10 +102,12 @@
       persistState();
     }
 
+    // Move the rite focus one step forward or backward.
     function stepRite(delta) {
       focusRiteMoment(appState.riteIndex + delta, false);
     }
 
+    // Switch between the complete ritual text and the response-focused reading view.
     function setRiteView(mode) {
       appState.riteView = mode === `responses` ? `responses` : `full`;
       const container = document.getElementById(`rite-moments`);
@@ -107,6 +119,7 @@
       persistState();
     }
 
+    // Select a celebration format and reveal only its matching guide and rite wording.
     function setRiteFormat(mode) {
       appState.riteFormat = mode === `single` || mode === `mass` ? mode : `multiple`;
       const moments = document.getElementById(`rite-moments`);
@@ -126,6 +139,7 @@
         button.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
       });
       updateRiteWording();
+      updateRiteFormatStatus();
       document.querySelectorAll(`[data-rite-only]`).forEach(function (item) {
         item.hidden = item.dataset.riteOnly === `mass`
           ? appState.riteFormat !== `mass`
@@ -134,9 +148,11 @@
       persistState();
     }
 
+    // Choose singular or plural wording when the baptism is celebrated during Mass.
     function setMassWording(mode) {
       appState.riteMassWording = mode === `single` ? `single` : `multiple`;
       updateRiteWording();
+      updateRiteFormatStatus();
       document.querySelectorAll(`[data-mass-wording]`).forEach(function (button) {
         const isCurrent = button.dataset.massWording === appState.riteMassWording;
         button.classList.toggle(`is-current`, isCurrent);
@@ -145,6 +161,7 @@
       persistState();
     }
 
+    // Apply the selected singular/plural text variants throughout the rite.
     function updateRiteWording() {
       const wording = appState.riteFormat === `single` ||
         (appState.riteFormat === `mass` && appState.riteMassWording === `single`)
@@ -155,6 +172,22 @@
       });
     }
 
+    // Announce the active format so the user can see which rite is currently displayed.
+    function updateRiteFormatStatus() {
+      const status = document.getElementById(`rite-format-status`);
+      if (!status) return;
+
+      if (appState.riteFormat === `mass`) {
+        const quantity = appState.riteMassWording === `single` ? `uma criança` : `várias crianças`;
+        status.textContent = `Versão ativa: Batismo na Missa — ` + quantity + `.`;
+      } else if (appState.riteFormat === `single`) {
+        status.textContent = `Versão ativa: Batismo de uma criança.`;
+      } else {
+        status.textContent = `Versão ativa: Batismo de várias crianças.`;
+      }
+    }
+
+    // Render a selected Lectio Divina reflection and update its tab state.
     function selectLectio(encounterNum, stepIdx, clickedBtn) {
       const panel = document.getElementById(`lectio-panel-` + encounterNum);
       const list = LECTIO_DATA[encounterNum];
@@ -169,6 +202,7 @@
       }
     }
 
+    // Expand or collapse one lesson panel and keep its button's ARIA state accurate.
     function toggleLesson(btn) {
       if (!btn) return;
       const panelId = btn.getAttribute(`aria-controls`);
@@ -179,6 +213,7 @@
       panel.hidden = isExpanded;
     }
 
+    // Expand all lesson panels when any are closed; otherwise collapse them all.
     function toggleAllLessons(containerId, btn) {
       const container = document.getElementById(containerId);
       if (!container || !btn) return;
@@ -196,6 +231,7 @@
       btn.textContent = anyClosed ? `Recolher todas` : `Expandir todas`;
     }
 
+    // Render the selected symbol card and synchronize the symbol selector buttons.
     function selectSymbol(key, clickedBtn) {
       const data = SYMBOLS_DATA[key];
       const card = document.getElementById(`symbol-detail-card`);
@@ -229,6 +265,7 @@
       if (clickedBtn) persistState();
     }
 
+    // Update checklist progress after an individual item changes.
     function toggleChecklistItem(checkbox) {
       if (!checkbox) return;
       const id = checkbox.dataset.checkId;
@@ -237,6 +274,7 @@
       persistState();
     }
 
+    // Reconcile checklist inputs, completed-row styling, and the progress bar.
     function renderChecklist() {
       const inputs = document.querySelectorAll(`#checklist-items input[type="checkbox"]`);
       let done = 0;
@@ -256,6 +294,7 @@
       if (fill && total > 0) fill.style.transform = `scaleX(` + (done / total) + `)`;
     }
 
+    // Require a second click before clearing all checklist items.
     function resetChecklist(btn) {
       if (!btn) return;
       if (btn.dataset.armed !== `true`) {
@@ -274,11 +313,13 @@
       persistState();
     }
 
+    // Reveal sections on entry and update the active page navigation while scrolling.
     function setupScrollSpyAndReveals() {
       document.documentElement.classList.add(`js-reveal`);
       const reveals = document.querySelectorAll(`.reveal-item`);
       let revealObs = null;
 
+      // Restored scroll positions can start below a section before the observer sees it.
       function revealPassedItems() {
         reveals.forEach(function (el) {
           if (el.getBoundingClientRect().bottom <= 0) {
@@ -324,6 +365,7 @@
       }
     }
 
+    // Initialize only the interactive features present on the current page.
     async function initApp() {
       if (document.querySelector(`.rite-moment`)) {
         focusRiteMoment(appState.riteIndex, true);
@@ -347,4 +389,5 @@
       }
     }
 
+    // Wait until each page's markup exists before attaching behavior.
     document.addEventListener(`DOMContentLoaded`, initApp);

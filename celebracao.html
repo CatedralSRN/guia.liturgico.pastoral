@@ -17,6 +17,27 @@
 
   <header class="title-band" id="paroquia">
     <div class="title-band-inner">
+      <!-- Identidades visuais oficiais: atualize caminhos e textos alternativos quando os arquivos de marca mudarem. -->
+      <div class="crest-bar">
+        <div class="crest-slot">
+          <div class="crest-emblem">
+            <img src="images/brasao-diocese.png" alt="Brasão da Diocese de São Raimundo Nonato">
+          </div>
+          <div class="crest-meta">
+            <span class="crest-label">Brasão da Diocese</span>
+            <span class="crest-name">Diocese de São Raimundo Nonato</span>
+          </div>
+        </div>
+        <div class="crest-slot">
+          <div class="crest-emblem">
+            <img src="images/logo-catedral.png" alt="Logo da Catedral de São Raimundo Nonato">
+          </div>
+          <div class="crest-meta">
+            <span class="crest-label">Logo da Catedral</span>
+            <span class="crest-name">Catedral de São Raimundo Nonato</span>
+          </div>
+        </div>
+      </div>
       <p class="title-kicker">Ritual Romano · Dia da Celebração</p>
       <h1>Roteiro do Rito Batismal</h1>
       <p class="title-lede">Acompanhe os seis momentos da celebração na igreja, com o modo completo ou o foco nas respostas litúrgicas.</p>
@@ -45,6 +66,7 @@
         </p>
       </div>
 
+      <!-- Edit each guide panel with its matching format button; the rite text variants use data-wording below. -->
       <div class="rite-format-picker" role="group" aria-label="Forma da celebração">
         <span class="section-eyebrow">Como será celebrado o Batismo?</span>
         <div class="rite-format-options">
@@ -58,6 +80,7 @@
             Batismo na Missa
           </button>
         </div>
+        <p class="rite-format-status" id="rite-format-status" role="status">Versão ativa: Batismo de várias crianças.</p>
         <div class="rite-format-guide" id="rite-format-guide" aria-live="polite">
           <section class="rite-format-panel" id="format-guide-multiple" data-format-panel="multiple">
             <h3>Batismo de várias crianças</h3>
@@ -126,6 +149,7 @@
         </div>
       </div>
 
+      <!-- Keep multiple/single text pairs together so the selected format updates the full roteiro consistently. -->
       <div class="rite-moments" id="rite-moments" data-view="full">
 
         <!-- MOMENTO 1 -->

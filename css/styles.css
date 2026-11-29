@@ -71,7 +71,6 @@
       --leaf-shadow: 0 1px 0 var(--outline-variant);
       --nav-backdrop: rgba(247, 244, 236, 0.94);
       --crest-divider: rgba(247, 244, 236, 0.22);
-      --crest-bg: rgba(247, 244, 236, 0.08);
 
       /* Motion */
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -157,15 +156,33 @@
       gap: var(--space-md);
     }
     .crest-emblem {
-      width: 52px;
-      height: 52px;
+      width: 64px;
+      height: 64px;
       border: 1px solid var(--outline);
       border-radius: var(--rounded);
-      background-color: var(--crest-bg);
+      background-color: #fff;
       display: grid;
       place-items: center;
       flex-shrink: 0;
       color: var(--outline);
+    }
+    .crest-emblem img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 2px;
+      object-fit: contain;
+      border-radius: inherit;
+    }
+    /* PNGs with alpha get a cutout-style white edge; JPGs keep their existing frame. */
+    .crest-emblem:has(img[src$=".png"]) {
+      border: 0;
+      background-color: transparent;
+    }
+    .crest-emblem img[src$=".png"] {
+      padding: 0;
+      border-radius: 0;
+      filter: drop-shadow(0 0 2px #fff);
     }
     .crest-meta {
       display: flex;
@@ -463,6 +480,7 @@
       font-weight: 500;
     }
 
+    /* Celebration format selector, visible active state, and Mass child-count toggle. */
     .rite-format-picker {
       display: grid;
       gap: var(--space-md);
@@ -493,6 +511,14 @@
       border-color: var(--primary);
       background-color: var(--primary-container);
       color: var(--on-primary-container);
+    }
+    .rite-format-status {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
     }
     .rite-format-guide {
       padding: var(--space-md);
