@@ -1,46 +1,60 @@
-# 🕊️ Guia Litúrgico e Pastoral do Batismo das Crianças
+# Guia Litúrgico e Pastoral do Batismo das Crianças
 
-Este repositório contém o código-fonte completo e modular do **Site Interativo do Batismo das Crianças**.
+Página responsiva com roteiro litúrgico, encontros de preparação, símbolos batismais, requisitos pastorais e informações da paróquia.
 
-## 📁 Estrutura de Arquivos
+## Estrutura
 
-- `index.html`: Página principal (HTML5 semântico)
-- `css/styles.css`: Estilos visuais, variáveis de cores e layouts responsivos
-- `js/main.js`: Interatividade (abas, modais e navegação móvel)
-- `images/`: Pasta para imagens (logotipos da paróquia e diocese)
-- `README.md`: Instruções de publicação e personalização
+- `index.html`: preparação pastoral, informações da paróquia, encontros e símbolos.
+- `celebracao.html`: roteiro passo a passo do dia da celebração.
+- `css/styles.css`: temas claro e escuro, tipografia, espaçamento e layouts responsivos.
+- `js/main.js`: personalização, navegação, checklist, símbolos e estados da interface.
+- `images/`: imagens da paróquia, da diocese e futuros recursos visuais.
+- `README.md`: instruções de uso e manutenção.
 
----
+O projeto não depende de processo de compilação. A página pode ser aberta diretamente no navegador ou publicada pelo GitHub Pages.
 
-## 🔀 Como Alterar a Ordem das Seções
+## Layout
 
-Caso queira alterar a sequência em que os conteúdos aparecem (por exemplo, colocar os **Símbolos** antes do **Ritual**):
+Os estilos partem de uma base para celular. Os layouts em duas colunas e os recursos mais amplos são ativados a partir de `820px`.
 
-1. Abra o arquivo `index.html` em qualquer editor de código (VS Code, Notepad++, etc.).
-2. Localize os blocos de seção claramente identificados com comentários:
-   - `<!-- SEÇÃO: RITUAL LITÚRGICO -->` (`<section id="ritual">`)
-   - `<!-- SEÇÃO: TEOLOGIA DOS SÍMBOLOS -->` (`<section id="simbolos">`)
-   - `<!-- SEÇÃO: PAIS E PADRINHOS -->` (`<section id="guia-coracao">`)
-   - `<!-- SEÇÃO: INFORMAÇÕES PAROQUIAIS -->` (`<section id="pastoral">`)
-3. Recorte todo o bloco `<section ...> ... </section>` que deseja mover e cole na nova posição dentro da tag `<main>`.
-4. Em seguida, reordene os links no **menu superior** (`<nav class="chapter-nav">`) e no **menu fixo de celular** (`<nav class="mobile-bottom-bar">`) para corresponder à nova ordem.
+A página oferece:
 
----
+- navegação fixa na parte inferior em telas menores;
+- navegação superior em telas maiores;
+- checklist interativo durante a sessão;
+- personalização dos dados desativada para preservar o uso como landing page.
 
-## 🏛️ Como Personalizar os Dados da Paróquia
+## Imagens
 
-No final de `index.html`, na seção `<section id="pastoral">`:
-- Altere o nome da Paróquia e da Diocese.
-- Atualize os horários das Missas, Batismos e Atendimento da Secretaria.
-- Atualize os telefones, e-mail e endereço.
-- Para inserir as logomarcas, coloque os arquivos de imagem na pasta `images/` e atualize as tags `<img>` correspondentes.
+Coloque os arquivos em `images/` e use nomes descritivos em letras minúsculas, por exemplo:
 
----
+- `diocese-logo.svg`;
+- `paroquia-logo.png`;
+- `batismo-agua.webp`;
+- `cirio-pascal.webp`.
 
-## 🌐 Como Publicar no GitHub Pages (Passo a Passo)
+Use `SVG` para logotipos e `WebP` ou `JPEG` para fotografias. Preserve proporções originais e forneça texto alternativo em `alt`.
 
-1. Crie um repositório no seu GitHub (ex: `guia-batismo`).
-2. Envie todos os arquivos (`index.html`, pasta `css/`, pasta `js/`, pasta `images/`).
-3. No GitHub, vá em **Settings** > **Pages**.
-4. Em **Build and deployment** > **Branch**, selecione `main` (ou `master`) e salve.
-5. Em instantes, seu site estará no ar gratuitamente no link fornecido pelo GitHub!
+Os espaços superiores já reservados no cabeçalho são os logotipos da Diocese e da Paróquia.
+
+## Alterar a ordem das seções
+
+Esta etapa foi deliberadamente separada de outra mudança no projeto.
+
+O Dia da Celebração está em `celebracao.html` para facilitar o uso durante o rito.
+
+As seções de preparação ficam em `index.html`, dentro de `<main>`. Para reorganizá-las no futuro:
+
+1. identifique a seção pelo atributo `id`;
+2. mova todo o bloco `<section>...</section>`;
+3. atualize os links dos menus superior e móvel;
+4. confirme os resultados no celular e no desktop.
+
+Não altere o conteúdo de uma seção para reorganizá-la.
+
+## Publicação
+
+1. Envie `index.html`, `css/styles.css`, `js/main.js` e `images/` ao repositório.
+2. No GitHub, abra **Settings** > **Pages**.
+3. Selecione a branch principal em **Build and deployment**.
+4. Aguarde a publicação do endereço fornecido pelo GitHub.

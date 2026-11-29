@@ -1,470 +1,283 @@
-// Interatividade e controle da página do Batismo
+    const LECTIO_DATA = {
+      1: [
+        `<strong>O que o texto diz?</strong> Jesus ressuscitado envia os onze discípulos com toda autoridade no céu e na terra: fazer discípulos entre todas as nações, batizá-los em nome do Pai, do Filho e do Espírito Santo e ensinar tudo o que ordenou, prometendo estar conosco todos os dias.`,
+        `<strong>O que Deus nos fala?</strong> O Batismo não nasce de uma simples iniciativa social, mas de um mandato do próprio Jesus. Ao pedir o Batismo para uma criança, a família e a comunidade participam dessa mesma missão de fazer discípulos na companhia viva do Senhor.`,
+        `<strong>O que respondemos ao Senhor?</strong> "Senhor Jesus, Tu prometeste estar conosco todos os dias até o fim dos tempos. Agradecemos pelo nosso próprio Batismo e Te confiamos estas crianças, seus pais e seus padrinhos."`,
+        `<strong>Compromisso concreto:</strong> Acolher o Batismo como o primeiro passo de um discipulado que continua em casa pela oração diária, pela leitura do Evangelho e pela participação na comunidade.`
+      ],
+      2: [
+        `<strong>O que o texto diz?</strong> São Paulo dobra os joelhos diante do Pai, de quem toda família no céu e na terra recebe o nome, pedindo que Ele nos fortaleça interiormente pelo Espírito e que Cristo habite pela fé em nossos corações, enraizados e alicerçados no amor.`,
+        `<strong>O que Deus nos fala?</strong> Toda família encontra sua força verdadeira quando deixa Cristo habitar o lar pela fé. É nesse chão firme do amor que pais e padrinhos sustentam o crescimento humano e espiritual da criança.`,
+        `<strong>O que respondemos ao Senhor?</strong> "Pai de bondade, fortalece pelo teu Espírito o interior de nossas famílias. Que Cristo habite em nossas casas pela fé, pela paciência e pelo amor gratuito."`,
+        `<strong>Compromisso concreto:</strong> Cultivar no dia a dia gestos simples que revelem a presença de Cristo no lar, além da proximidade verdadeira entre padrinhos, afilhados e pais.`
+      ]
+    };
 
-const SYMBOLS_DATA = {
+    const SYMBOLS_DATA = {
       agua: {
-        title: `A Água Batismal`,
-        tag: `Sinal central · Rito Essencial`,
-        moment: `Consagrada pela oração de epiclese na fonte batismal, precede a tríplice imersão ou infusão sobre a cabeça da criança.`,
-        word: `«N., eu te batizo em nome do Pai, e do Filho, e do Espírito Santo.» (Mt 28,19; CIC 1240)`,
-        root: `No princípio, o Espírito pairava sobre as águas da criação; no Dilúvio e na travessia do Mar Vermelho, a água destruiu a escravidão e abriu passagem à liberdade. Em Jo 3,1–13, Jesus revela a Nicodemos a necessidade de renascer da água e do Espírito.`,
-        meaning: `A água material por si só não apaga culpas; é o Espírito Santo quem nela age para sepultar o pecado original, cancelar o mal e fazer emergir uma nova criatura (2Cor 5,17).`,
-        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5C12 2.5 5.5 10.2 5.5 14.5C5.5 18.1 8.4 21 12 21C15.6 21 18.5 18.1 18.5 14.5C18.5 10.2 12 2.5 12 2.5Z"/><path d="M9 15.2C9.3 17 10.7 18.2 12.5 18.4" stroke-linecap="round"/></svg>`
+        kicker: `01 · Renascimento e Libertação`,
+        title: `Água Batismal`,
+        svg: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 6c0 0-9 10.5-9 17.5a9 9 0 0 0 18 0C29 16.5 20 6 20 6z" /><path d="M15 24c1.2 2.2 3.3 3.2 5.5 3.2" stroke-opacity="0.6" /></svg>`,
+        p1: `Desde o início da criação, o Espírito de Deus pairava sobre as águas das quais brota a vida. No Antigo Testamento, o Dilúvio e a travessia do Mar Vermelho revelam a água que destrói a escravidão do mal e abre caminho para a liberdade.`,
+        p2: `Pela oração de epiclese, a Igreja pede que o poder do Espírito Santo desça sobre a água batismal, para que o batizado nasça da água e do Espírito (Jo 3,5). A tríplice imersão ou infusão realiza a morte para o pecado e a entrada na vida da Santíssima Trindade.`,
+        quote: `“A água batismal é consagrada por uma oração de epiclese; os que nela são batizados nascem da água e do Espírito.” (CIC, n. 1238)`
       },
       cruz: {
-        title: `O Sinal da Cruz`,
-        tag: `Primeiro selo · Acolhimento`,
-        moment: `Traçado em silêncio na fronte da criança pelo celebrante e, logo após, por seus pais e padrinhos à porta da igreja.`,
-        word: `«Em nome da comunidade cristã, eu vos assinalo com o sinal da cruz de Cristo Salvador.»`,
-        root: `Pela morte redentora na Cruz, Cristo reconciliou a humanidade com o Pai Eterno e nos introduziu na amizade da Santíssima Trindade.`,
-        meaning: `Ao traçarem a cruz na testa do filho, os pais exercem seu ministério de bênção dentro da Igreja doméstica, inaugurando o hábito belo de abençoar os filhos tanto na infância quanto na vida adulta.`,
-        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V21M6 8.5H18" stroke-linecap="round"/><circle cx="12" cy="8.5" r="2.5"/></svg>`
+        kicker: `02 · Pertença a Cristo e Bênção Familiar`,
+        title: `Sinal da Cruz`,
+        svg: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 7v26M11 16h18" /><circle cx="20" cy="20" r="15" stroke-opacity="0.3" /></svg>`,
+        p1: `Logo à porta da igreja, depois do diálogo inicial, o celebrante traça o Sinal da Cruz na fronte da criança e convida os pais e os padrinhos a repetirem o mesmo gesto.`,
+        p2: `Esse gesto exprime o primeiro encontro da criança com Cristo Salvador, que pela Cruz reconciliou a humanidade com o Pai. Ao traçar a cruz no filho, os pais exercem seu sacerdócio batismal e sua graça matrimonial, assumindo o costume cristão de abençoar seus filhos enquanto pequenos e depois de crescidos.`,
+        quote: `“Eu vos assinalo com o sinal da cruz, e depois de mim os vossos pais e padrinhos vão assinalar-vos com o mesmo sinal de Cristo Salvador.” (Ritual Romano)`
       },
       oleo: {
-        title: `As Duas Unções com Óleo`,
-        tag: `Fortaleza e Consagração`,
-        moment: `Primeira unção no peito com o Óleo dos Catecúmenos antes da água; segunda unção no alto da cabeça com o Santo Crisma depois do Batismo.`,
-        word: `«Unge-vos com o crisma da salvação, para que permaneçais membros de Cristo sacerdote, profeta e rei.» (CIC 1241)`,
-        root: `No Antigo Testamento eram ungidos sacerdotes, profetas e reis. O próprio Jesus é o Cristo, isto é, o Ungido pelo Espírito Santo.`,
-        meaning: `O Óleo dos Catecúmenos fortalece o batizando na renúncia ao mal; o Santo Crisma, óleo perfumado consagrado pelo bispo, incorpora o novo cristão a Cristo como povo sacerdotal, profético e régio (1Pd 2,9–10), anunciando o futuro sacramento da Confirmação (CIC 1242).`,
-        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path d="M9 4H15L14 7.5C16.5 9.2 17.5 12 17 15.2C16.5 18.2 14.5 20.5 12 20.5C9.5 20.5 7.5 18.2 7 15.2C6.5 12 7.5 9.2 10 7.5L9 4Z" stroke-linejoin="round"/><path d="M10 13.5H14" stroke-linecap="round"/></svg>`
+        kicker: `03 · Fortalecimento e Consagração`,
+        title: `Óleos Santos (Catecúmenos e Crisma)`,
+        svg: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 9h8l-1.5 4h-5L16 9z" /><path d="M17.5 13C14 15.5 12 19.5 12 24a8 8 0 0 0 16 0c0-4.5-2-8.5-5.5-11" /><path d="M20 19v8M17 23h6" stroke-opacity="0.6" /></svg>`,
+        p1: `O rito traz duas unções distintas. Antes da água, o Óleo dos Catecúmenos é aplicado no peito, suplicando a força de Cristo para que a criança renuncie ao mal e cresça na fé.`,
+        p2: `Após o Batismo, o alto da cabeça é ungido com o Santo Crisma, óleo perfumado consagrado pelo Bispo. Assim como reis, sacerdotes e profetas eram ungidos no Antigo Testamento, o novo cristão é incorporado a Cristo, Sacerdote, Profeta e Rei (1Pd 2,9-10), anunciando uma segunda unção plena na Crisma.`,
+        quote: `“Ele tornou-se cristão, quer dizer, ungido pelo Espírito Santo, incorporado em Cristo, sacerdote, profeta e rei.” (CIC, n. 1241)`
       },
       veste: {
-        title: `A Veste Branca`,
-        tag: `Rito Explicativo · Dignidade`,
-        moment: `Entregue e colocada sobre a criança logo após a unção com o Santo Crisma.`,
-        word: `«Agora sois nova criatura e estais revestidos de Cristo. Conservai-a imaculada até à vida eterna.»`,
-        root: `Remonta aos primeiros séculos, quando os adultos deixavam as vestes antigas antes de descer à piscina batismal e, ao emergir das águas, recebiam túnicas brancas.`,
-        meaning: `Simboliza que o batizado se revestiu de Cristo (Gl 3,27) e recebeu a veste nupcial da amizade com Deus, apontando desde já para a mesa da Eucaristia e o banquete das núpcias do Cordeiro (CIC 1244).`,
-        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path d="M8.5 4L5 7L7 10.5L8.5 9.5V20H15.5V9.5L17 10.5L19 7L15.5 4C14.6 5.2 13.4 5.8 12 5.8C10.6 5.8 9.4 5.2 8.5 4Z" stroke-linejoin="round"/></svg>`
+        kicker: `04 · Dignidade da Nova Criatura`,
+        title: `Veste Branca`,
+        svg: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 9l6 3 6-3 5 5-4 4-2-2v15H15V16l-2 2-4-4 5-5z" /></svg>`,
+        p1: `Na Igreja antiga, os adultos despiam suas antigas vestes ao descer à piscina batismal e, ao sair purificados, recebiam uma túnica branca, sinal visível de que haviam deixado o homem velho para revestir-se de Cristo.`,
+        p2: `A veste branca expressa a nova dignidade filial que a criança recebe e a esperança de chegar ao banquete eterno com a veste da amizade com Deus. Por isso o rito orienta pais e padrinhos a ajudarem a criança, com palavras e exemplos, a conservar essa dignidade até a vida eterna.`,
+        quote: `“A veste branca simboliza que o batizado se revestiu de Cristo e ressuscitou com Ele.” (CIC, n. 1244)`
       },
       vela: {
-        title: `A Vela Acesa no Círio Pascal`,
-        tag: `Rito Explicativo · Luz de Cristo`,
-        moment: `Os padrinhos ou o pai acendem a vela da criança na chama do Círio Pascal após a entrega da veste branca.`,
-        word: `«Recebei a luz de Cristo. A vós, pais e padrinhos, se confia o encargo de velar por esta luz.» (Mt 5,14; CIC 1243)`,
-        root: `Na liturgia bizantina o Batismo é chamado de «iluminação». A chama vem diretamente do Círio Pascal, sinal de Cristo ressuscitado que dissipou as trevas.`,
-        meaning: `Recorda que a criança não caminha mais na escuridão do pecado, mas se torna filha da luz. Pais e padrinhos assumem o dever de manter essa fé acesa até o encontro definitivo com o Senhor.`,
-        svg: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C12 3 14.2 5.4 14.2 7.1C14.2 8.3 13.2 9.3 12 9.3C10.8 9.3 9.8 8.3 9.8 7.1C9.8 5.4 12 3 12 3Z"/><rect x="9.2" y="11" width="5.6" height="9.5" rx="0.5"/><path d="M12 9.3V11" stroke-linecap="round"/></svg>`
+        kicker: `05 · Filhos da Luz`,
+        title: `Vela Acesa no Círio Pascal`,
+        svg: `<svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 6c-2.5 3.5-3 6 0 8.5 3-2.5 2.5-5 0-8.5z" /><rect x="16" y="17" width="8" height="16" rx="1" /><path d="M13 33h14" /></svg>`,
+        p1: `Ao receber a vela acesa diretamente no Círio Pascal, símbolo do Cristo Ressuscitado que venceu as trevas, pais e padrinhos recebem o encargo de manter acesa a chama da fé na vida da criança.`,
+        p2: `Iluminados por Cristo, os batizados tornam-se luz do mundo (Mt 5,14) e podem caminhar em direção ao altar para rezar juntos o Pai-Nosso, oração própria dos filhos de Deus.`,
+        quote: `“A vela, acesa no círio pascal, significa que Cristo iluminou o neófito. Em Cristo, os batizados são a luz do mundo.” (CIC, n. 1243)`
       }
     };
-
-    const REFLECTION_PROMPTS = [
-      `Quais três frutos espirituais do Batismo mais tocam nossa família neste momento?`,
-      `De que maneiras concretas nossos gestos diários dentro de casa podem ser o primeiro evangelho para esta criança?`,
-      `Como pais e padrinhos podem permanecer próximos ao longo do crescimento humano e cristão do afilhado?`,
-      `Que prece ou bênção queremos deixar escrita hoje para lembrar a esta criança quando ela crescer?`
-    ];
 
     let appState = {
-      childName: ``,
-      roleHighlight: `all`,
-      ritualMode: `all`,
-      currentStep: 1,
-      completedStages: [],
-      selectedSymbol: `agua`,
-      activePromptIndex: 0,
-      notesByPrompt: [``, ``, ``, ``],
-      prepChecklist: {
-        registo: false,
-        curso: false,
-        paroquia: false,
-        veste: false,
-        vela: false,
-        flor: false
-      }
+      riteIndex: 0,
+      riteView: `full`,
+      activeSymbol: `agua`,
+      checklist: { c1: false, c2: false, c3: false, c4: false, c5: false, c6: false }
     };
 
-    let saveTimer = null;
-    let isHydrating = false;
-
     async function persistState() {
-      if (isHydrating) return;
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState(appState);
-        } catch (err) {
-          /* Ignore transient host save error */
-        }
-      }
+      return;
     }
 
-    function applyChildName(rawVal) {
-      appState.childName = rawVal.trim();
-      const display = appState.childName.length > 0 ? appState.childName : `N.`;
-      const slots = document.querySelectorAll(`[data-name-slot="true"]`);
-      slots.forEach(function(slot) {
-        slot.textContent = display;
-      });
-    }
+    function focusRiteMoment(idx, skipScroll) {
+      const clamped = Math.max(0, Math.min(5, idx));
+      appState.riteIndex = clamped;
 
-    function updateChildName(rawVal) {
-      applyChildName(rawVal);
-      persistState();
-    }
-
-    function setRoleHighlight(role) {
-      appState.roleHighlight = role;
-      const flow = document.getElementById(`ritual-flow`);
-      if (flow) {
-        flow.setAttribute(`data-role-filter`, role);
-      }
-      const buttons = document.querySelectorAll(`.role-btn`);
-      buttons.forEach(function(btn) {
-        btn.setAttribute(`aria-pressed`, btn.dataset.filter === role ? `true` : `false`);
-      });
-      persistState();
-    }
-
-    function setRitualMode(mode) {
-      appState.ritualMode = mode;
-      const allBtn = document.getElementById(`mode-all-btn`);
-      const focusBtn = document.getElementById(`mode-focus-btn`);
-      const pager = document.getElementById(`step-pager`);
-
-      if (allBtn) allBtn.setAttribute(`aria-pressed`, mode === `all` ? `true` : `false`);
-      if (focusBtn) focusBtn.setAttribute(`aria-pressed`, mode === `focus` ? `true` : `false`);
-
-      if (pager) {
-        if (mode === `focus`) {
-          pager.classList.add(`is-visible`);
-        } else {
-          pager.classList.remove(`is-visible`);
-        }
-      }
-
-      renderRitualStagesVisibility();
-      persistState();
-    }
-
-    function renderRitualStagesVisibility() {
-      const stages = document.querySelectorAll(`.ritual-stage`);
-      stages.forEach(function(stageEl) {
-        const num = Number(stageEl.dataset.stage);
-        if (appState.ritualMode === `focus` && num !== appState.currentStep) {
-          stageEl.classList.add(`is-hidden-in-focus`);
-        } else {
-          stageEl.classList.remove(`is-hidden-in-focus`);
-        }
+      const pills = document.querySelectorAll(`.step-pill`);
+      pills.forEach(function (pill, i) {
+        pill.classList.toggle(`is-current`, i === clamped);
       });
 
-      const navButtons = document.querySelectorAll(`.step-nav-btn`);
-      navButtons.forEach(function(btn) {
-        const num = Number(btn.dataset.jump);
-        btn.classList.toggle(`is-current`, num === appState.currentStep);
+      const moments = document.querySelectorAll(`.rite-moment`);
+      moments.forEach(function (m, i) {
+        m.classList.toggle(`is-focused`, i === clamped);
       });
 
-      const indicator = document.getElementById(`pager-indicator`);
-      if (indicator) {
-        indicator.textContent = `Etapa ` + appState.currentStep + ` de 6`;
-      }
+      const indicator = document.getElementById(`rite-step-indicator`);
+      if (indicator) indicator.textContent = `Momento ` + (clamped + 1) + ` de 6`;
 
-      const prevBtn = document.getElementById(`prev-step-btn`);
-      const nextBtn = document.getElementById(`next-step-btn`);
-      if (prevBtn) prevBtn.disabled = appState.currentStep <= 1;
-      if (nextBtn) nextBtn.disabled = appState.currentStep >= 6;
-    }
-
-    function jumpToStage(stageNum) {
-      appState.currentStep = stageNum;
-      renderRitualStagesVisibility();
-      const target = document.getElementById(`etapa-` + stageNum);
-      if (target) {
-        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      if (!skipScroll && moments[clamped]) {
+        moments[clamped].scrollIntoView({ behavior: `smooth`, block: `start` });
       }
       persistState();
     }
 
-    function navigateStep(delta) {
-      const next = Math.max(1, Math.min(6, appState.currentStep + delta));
-      jumpToStage(next);
+    function stepRite(delta) {
+      focusRiteMoment(appState.riteIndex + delta, false);
     }
 
-    function toggleStageDone(stageNum) {
-      const idx = appState.completedStages.indexOf(stageNum);
-      if (idx === -1) {
-        appState.completedStages.push(stageNum);
-      } else {
-        appState.completedStages.splice(idx, 1);
-      }
-      renderStageDoneStates();
+    function setRiteView(mode) {
+      appState.riteView = mode === `responses` ? `responses` : `full`;
+      const container = document.getElementById(`rite-moments`);
+      if (container) container.setAttribute(`data-view`, appState.riteView);
+      const btnFull = document.getElementById(`btn-view-full`);
+      const btnResp = document.getElementById(`btn-view-responses`);
+      if (btnFull) btnFull.setAttribute(`aria-pressed`, appState.riteView === `full` ? `true` : `false`);
+      if (btnResp) btnResp.setAttribute(`aria-pressed`, appState.riteView === `responses` ? `true` : `false`);
       persistState();
     }
 
-    function renderStageDoneStates() {
-      for (let i = 1; i <= 6; i++) {
-        const isDone = appState.completedStages.indexOf(i) !== -1;
-        const article = document.getElementById(`etapa-` + i);
-        const btn = document.querySelector(`[data-stage-btn="` + i + `"]`);
-        const navBtn = document.querySelector(`.step-nav-btn[data-jump="` + i + `"]`);
+    function selectLectio(encounterNum, stepIdx, clickedBtn) {
+      const panel = document.getElementById(`lectio-panel-` + encounterNum);
+      const list = LECTIO_DATA[encounterNum];
+      if (!panel || !list || !list[stepIdx]) return;
+      panel.innerHTML = `<p>` + list[stepIdx] + `</p>`;
 
-        if (article) article.classList.toggle(`is-completed`, isDone);
-        if (btn) {
-          btn.setAttribute(`aria-pressed`, isDone ? `true` : `false`);
-          btn.textContent = isDone ? `Etapa concluída` : `Marcar como concluída`;
-        }
-        if (navBtn) {
-          navBtn.classList.toggle(`is-done`, isDone);
-          const check = navBtn.querySelector(`.step-nav-check`);
-          if (check) check.textContent = isDone ? `✓` : ``;
-        }
-      }
-
-      const label = document.getElementById(`ritual-progress-label`);
-      if (label) {
-        const count = appState.completedStages.length;
-        label.textContent = count + ` de 6 etapas concluídas`;
-      }
-    }
-
-    function selectSymbol(key) {
-      if (!SYMBOLS_DATA[key]) return;
-      appState.selectedSymbol = key;
-
-      const tabs = document.querySelectorAll(`.symbol-tab-btn`);
-      tabs.forEach(function(tab) {
-        tab.setAttribute(`aria-selected`, tab.dataset.symbol === key ? `true` : `false`);
-      });
-
-      const data = SYMBOLS_DATA[key];
-      const panel = document.getElementById(`symbol-detail-panel`);
-      if (panel) {
-        panel.innerHTML = `
-          <div class="symbol-detail-header">
-            <div class="symbol-emblem-large" aria-hidden="true">${data.svg}</div>
-            <div>
-              <h3>${data.title}</h3>
-              <span class="symbol-tag">${data.tag}</span>
-            </div>
-          </div>
-          <p style="margin: 0 0 var(--space-md) 0; font-size: 1.03125rem; color: var(--on-surface);">
-            ${data.meaning}
-          </p>
-          <blockquote class="liturgical-quote" style="margin: var(--space-md) 0;">
-            <p>${data.word}</p>
-            <footer>Fórmula ou referência do rito</footer>
-          </blockquote>
-          <div class="symbol-facts-grid">
-            <div class="symbol-fact-item">
-              <h4>Momento na Celebração</h4>
-              <p>${data.moment}</p>
-            </div>
-            <div class="symbol-fact-item">
-              <h4>Raiz Bíblica e Patrística</h4>
-              <p>${data.root}</p>
-            </div>
-          </div>
-        `;
-      }
-      persistState();
-    }
-
-    function selectReflectionPrompt(idx) {
-      if (idx < 0 || idx >= REFLECTION_PROMPTS.length) return;
-      appState.activePromptIndex = idx;
-
-      const buttons = document.querySelectorAll(`.prompt-btn`);
-      buttons.forEach(function(btn) {
-        btn.setAttribute(`aria-pressed`, Number(btn.dataset.prompt) === idx ? `true` : `false`);
-      });
-
-      const qEl = document.getElementById(`active-prompt-question`);
-      if (qEl) {
-        qEl.textContent = REFLECTION_PROMPTS[idx];
-      }
-
-      const ta = document.getElementById(`reflection-textarea`);
-      if (ta) {
-        const stored = appState.notesByPrompt[idx];
-        ta.value = stored && stored.trim().length > 0 ? stored : ``;
-      }
-
-      const status = document.getElementById(`reflection-save-status`);
-      if (status) status.textContent = ``;
-
-      persistState();
-    }
-
-    function saveReflectionNote(text) {
-      appState.notesByPrompt[appState.activePromptIndex] = text;
-      const status = document.getElementById(`reflection-save-status`);
-      if (status) {
-        status.textContent = `Anotação guardada.`;
-      }
-      if (saveTimer) clearTimeout(saveTimer);
-      saveTimer = setTimeout(function() {
-        persistState();
-      }, 250);
-    }
-
-    function togglePrepItem(key, checked) {
-      appState.prepChecklist[key] = Boolean(checked);
-      renderPrepChecklist();
-      persistState();
-    }
-
-    function renderPrepChecklist() {
-      let count = 0;
-      const keys = Object.keys(appState.prepChecklist);
-      keys.forEach(function(k) {
-        const cb = document.querySelector(`[data-check="` + k + `"]`);
-        if (cb) {
-          cb.checked = Boolean(appState.prepChecklist[k]);
-        }
-        if (appState.prepChecklist[k]) count++;
-      });
-
-      const counter = document.getElementById(`checklist-counter`);
-      if (counter) {
-        counter.textContent = count + ` / ` + keys.length + ` itens`;
-      }
-    }
-
-    function evaluateGodparent() {
-      const ageSel = document.getElementById(`elig-age`);
-      const stateSel = document.getElementById(`elig-state`);
-      const box = document.getElementById(`eligibility-result`);
-      if (!ageSel || !stateSel || !box) return;
-
-      const ageVal = ageSel.value;
-      const stateVal = stateSel.value;
-
-      box.classList.remove(`is-eligible`, `is-ineligible`);
-
-      if (ageVal === `noncatholic`) {
-        box.classList.add(`is-ineligible`);
-        box.innerHTML = `<strong>Atenção canônica (Cân. 874):</strong> Para exercer o múnus de padrinho ou madrinha católico é necessário ser batizado e praticante na Igreja Católica. Um cristão batizado de outra igreja pode atuar apenas como <em>testemunha do Batismo</em> juntamente com um padrinho católico.`;
-        return;
-      }
-
-      if (ageVal === `young`) {
-        box.classList.add(`is-ineligible`);
-        box.innerHTML = `<strong>Atenção diocesana:</strong> Pela norma da Igreja e regulamento pastoral, o padrinho deve ter completado 16 anos e já ter recebido a Sagrada Eucaristia (e ser crismado conforme a norma geral, observando-se as orientações da diocese local).`;
-        return;
-      }
-
-      if (stateVal === `cohabiting`) {
-        box.classList.add(`is-ineligible`);
-        box.innerHTML = `<strong>Impedimento canônico (Cân. 874):</strong> Conforme o regulamento diocesano, solteiros que vivem maritalmente e divorciados em segunda união não podem assumir o encargo de padrinhos. Caso não tenham impedimento para o Matrimônio, a Igreja convida com carinho a discernirem o sacramento no tempo oportuno.`;
-        return;
-      }
-
-      box.classList.add(`is-eligible`);
-      if (stateVal === `divorced_alone`) {
-        box.innerHTML = `<strong>Apto para ser padrinho ou madrinha:</strong> Divorciados que vivem sozinhos e em consonância com a fé católica podem exercer o encargo de padrinhos, conforme o regulamento diocesano.`;
-      } else {
-        box.innerHTML = `<strong>Apto para ser padrinho ou madrinha:</strong> Cumpre os requisitos canônicos e diocesanos. A paróquia pede que participe do encontro de preparação e cultive presença constante junto à criança e aos pais.`;
-      }
-    }
-
-    function handleResetState(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Clique novamente para limpar`;
-        setTimeout(function() {
-          if (btn.dataset.armed === `true`) {
-            btn.dataset.armed = `false`;
-            btn.textContent = `Limpar anotações`;
-          }
-        }, 4000);
-        return;
-      }
-
-      btn.dataset.armed = `false`;
-      btn.textContent = `Limpar anotações`;
-
-      appState = {
-        childName: ``,
-        roleHighlight: `all`,
-        ritualMode: `all`,
-        currentStep: 1,
-        completedStages: [],
-        selectedSymbol: `agua`,
-        activePromptIndex: 0,
-        notesByPrompt: [``, ``, ``, ``],
-        prepChecklist: {
-          registo: false,
-          curso: false,
-          paroquia: false,
-          veste: false,
-          vela: false,
-          flor: false
-        }
-      };
-
-      const nameInput = document.getElementById(`child-name-input`);
-      if (nameInput) nameInput.value = ``;
-      updateChildName(``);
-      setRoleHighlight(`all`);
-      setRitualMode(`all`);
-      renderStageDoneStates();
-      selectSymbol(`agua`);
-      selectReflectionPrompt(0);
-      renderPrepChecklist();
-      persistState();
-    }
-
-    function setupObservers() {
-      const navLinks = document.querySelectorAll(`.chapter-link`);
-      const sections = [`ritual`, `simbolos`, `guia-coracao`, `pastoral`];
-
-      if (`IntersectionObserver` in window) {
-        const navObserver = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              navLinks.forEach(function(link) {
-                link.classList.toggle(`is-active`, link.dataset.section === id);
-              });
-            }
-          });
-        }, { rootMargin: `-20% 0px -65% 0px` });
-
-        sections.forEach(function(id) {
-          const el = document.getElementById(id);
-          if (el) navObserver.observe(el);
+      if (clickedBtn && clickedBtn.parentElement) {
+        const tabs = clickedBtn.parentElement.querySelectorAll(`.lectio-tab`);
+        tabs.forEach(function (t) {
+          t.setAttribute(`aria-selected`, t === clickedBtn ? `true` : `false`);
         });
       }
     }
 
-    async function initApp() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (typeof saved.childName === `string`) appState.childName = saved.childName;
-            if (typeof saved.roleHighlight === `string`) appState.roleHighlight = saved.roleHighlight;
-            if (typeof saved.ritualMode === `string`) appState.ritualMode = saved.ritualMode;
-            if (typeof saved.currentStep === `number`) appState.currentStep = saved.currentStep;
-            if (Array.isArray(saved.completedStages)) appState.completedStages = saved.completedStages;
-            if (typeof saved.selectedSymbol === `string`) appState.selectedSymbol = saved.selectedSymbol;
-            if (typeof saved.activePromptIndex === `number`) appState.activePromptIndex = saved.activePromptIndex;
-            if (Array.isArray(saved.notesByPrompt)) appState.notesByPrompt = saved.notesByPrompt;
-            if (saved.prepChecklist && typeof saved.prepChecklist === `object`) {
-              appState.prepChecklist = Object.assign({}, appState.prepChecklist, saved.prepChecklist);
+    function toggleLesson(btn) {
+      if (!btn) return;
+      const panelId = btn.getAttribute(`aria-controls`);
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+      const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+      panel.hidden = isExpanded;
+    }
+
+    function toggleAllLessons(containerId, btn) {
+      const container = document.getElementById(containerId);
+      if (!container || !btn) return;
+      const triggers = container.querySelectorAll(`.lesson-trigger`);
+      let anyClosed = false;
+      triggers.forEach(function (t) {
+        if (t.getAttribute(`aria-expanded`) !== `true`) anyClosed = true;
+      });
+      triggers.forEach(function (t) {
+        const panelId = t.getAttribute(`aria-controls`);
+        const panel = panelId ? document.getElementById(panelId) : null;
+        t.setAttribute(`aria-expanded`, anyClosed ? `true` : `false`);
+        if (panel) panel.hidden = !anyClosed;
+      });
+      btn.textContent = anyClosed ? `Recolher todas` : `Expandir todas`;
+    }
+
+    function selectSymbol(key, clickedBtn) {
+      const data = SYMBOLS_DATA[key];
+      const card = document.getElementById(`symbol-detail-card`);
+      if (!data || !card) return;
+      appState.activeSymbol = key;
+
+      card.style.opacity = `0`;
+      card.style.transform = `translateY(6px)`;
+      card.innerHTML =
+        `<div class="symbol-detail-top">` +
+          `<div class="symbol-art-stage">` + data.svg + `</div>` +
+          `<div>` +
+            `<span class="section-eyebrow">` + data.kicker + `</span>` +
+            `<h3>` + data.title + `</h3>` +
+          `</div>` +
+        `</div>` +
+        `<div class="symbol-detail-body">` +
+          `<p>` + data.p1 + `</p>` +
+          `<p>` + data.p2 + `</p>` +
+          `<blockquote class="symbol-quote">` + data.quote + `</blockquote>` +
+        `</div>`;
+
+      const buttons = document.querySelectorAll(`.symbol-btn`);
+      buttons.forEach(function (b) {
+        b.setAttribute(`aria-selected`, b.dataset.symbol === key ? `true` : `false`);
+      });
+      requestAnimationFrame(function () {
+        card.style.opacity = `1`;
+        card.style.transform = `translateY(0)`;
+      });
+      if (clickedBtn) persistState();
+    }
+
+    function toggleChecklistItem(checkbox) {
+      if (!checkbox) return;
+      const id = checkbox.dataset.checkId;
+      if (id) appState.checklist[id] = checkbox.checked;
+      renderChecklist();
+      persistState();
+    }
+
+    function renderChecklist() {
+      const inputs = document.querySelectorAll(`#checklist-items input[type="checkbox"]`);
+      let done = 0;
+      const total = inputs.length;
+      inputs.forEach(function (inp) {
+        const id = inp.dataset.checkId;
+        const checked = Boolean(id && appState.checklist[id]);
+        inp.checked = checked;
+        if (checked) done += 1;
+        const row = inp.closest(`.check-row`);
+        if (row) row.classList.toggle(`is-done`, checked);
+      });
+
+      const progressLabel = document.getElementById(`checklist-progress`);
+      if (progressLabel) progressLabel.textContent = done + ` de ` + total + ` concluídos`;
+      const fill = document.getElementById(`checklist-fill`);
+      if (fill && total > 0) fill.style.transform = `scaleX(` + (done / total) + `)`;
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar limpeza`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Desmarcar lista`;
+      Object.keys(appState.checklist).forEach(function (k) {
+        appState.checklist[k] = false;
+      });
+      renderChecklist();
+      const status = document.getElementById(`checklist-status`);
+      if (status) status.textContent = `Lista reiniciada.`;
+      persistState();
+    }
+
+    function setupScrollSpyAndReveals() {
+      document.documentElement.classList.add(`js-reveal`);
+      const reveals = document.querySelectorAll(`.reveal-item`);
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        const revealObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              revealObs.unobserve(entry.target);
             }
-          }
-        } catch (err) {
-          /* Start with clean default state */
-        }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { revealObs.observe(el); });
+
+        const sections = [`paroquia`, `atendimento`, `celebracao`, `preparacao`, `simbolos`];
+        const navObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id === `atendimento` ? `paroquia` : entry.target.id;
+              document.querySelectorAll(`[data-nav]`).forEach(function (link) {
+                link.classList.toggle(`is-active`, link.dataset.nav === id);
+              });
+            }
+          });
+        }, { rootMargin: `-25% 0px -60% 0px`, threshold: 0 });
+
+        sections.forEach(function (id) {
+          const sec = document.getElementById(id);
+          if (sec) navObs.observe(sec);
+        });
+      } else {
+        reveals.forEach(function (el) { el.classList.add(`is-visible`); });
+      }
+    }
+
+    async function initApp() {
+      if (document.querySelector(`.rite-moment`)) {
+        focusRiteMoment(appState.riteIndex, true);
+        setRiteView(appState.riteView);
+      }
+      if (document.getElementById(`symbol-detail-card`)) {
+        selectSymbol(appState.activeSymbol, null);
+      }
+      if (document.getElementById(`checklist-items`)) {
+        renderChecklist();
+      }
+      setupScrollSpyAndReveals();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
       }
 
-      const nameInput = document.getElementById(`child-name-input`);
-      if (nameInput) nameInput.value = appState.childName;
-
-      isHydrating = true;
-      applyChildName(appState.childName);
-      setRoleHighlight(appState.roleHighlight);
-      setRitualMode(appState.ritualMode);
-      renderStageDoneStates();
-      selectSymbol(appState.selectedSymbol);
-      selectReflectionPrompt(appState.activePromptIndex);
-      renderPrepChecklist();
-      evaluateGodparent();
-      setupObservers();
-      isHydrating = false;
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
       }
     }

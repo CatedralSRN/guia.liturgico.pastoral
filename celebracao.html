@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Dia da Celebração - Batismo das Crianças</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#celebracao">Ir para o Roteiro da Celebração</a>
+
+  <header class="title-band" id="paroquia">
+    <div class="title-band-inner">
+      <p class="title-kicker">Ritual Romano · Dia da Celebração</p>
+      <h1>Roteiro do Rito Batismal</h1>
+      <p class="title-lede">Acompanhe os seis momentos da celebração na igreja, com o modo completo ou o foco nas respostas litúrgicas.</p>
+    </div>
+  </header>
+
+  <nav class="top-nav" aria-label="Navegação do guia">
+    <div class="top-nav-inner">
+      <div class="nav-links">
+        <a class="nav-link" href="index.html#paroquia">Paróquia</a>
+        <a class="nav-link" href="index.html#preparacao">Encontros I e II</a>
+        <a class="nav-link" href="index.html#simbolos">Símbolos e Normas</a>
+        <a class="nav-link is-active" href="celebracao.html" aria-current="page">Dia da Celebração</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+<!-- 2. ROTEIRO COMPLETO DO DIA DA CELEBRAÇÃO (LITURGIA PASSO A PASSO) -->
+    <section class="section-block reveal-item" id="celebracao" aria-labelledby="heading-celebracao">
+      <div class="section-head">
+        <span class="section-eyebrow">Ritual Romano · Dia da Celebração</span>
+        <h2 id="heading-celebracao">Roteiro Completo do Rito Batismal</h2>
+        <p>
+          Acompanhe passo a passo a celebração na igreja. Você pode visualizar o rito completo ou filtrar para destacar rapidamente as respostas de pais, padrinhos e assembleia.
+        </p>
+      </div>
+
+      <div class="liturgy-toolbar" role="region" aria-label="Controle ao vivo do rito">
+        <div class="liturgy-toolbar-top">
+          <span class="section-eyebrow" style="margin-bottom: 0;">Momentos da Celebração (clique para ir ao passo)</span>
+          <span class="progress-readout" id="rite-step-indicator">Momento 1 de 6</span>
+        </div>
+
+        <div class="liturgy-pills">
+          <button type="button" class="step-pill is-current" data-step="0" onclick="focusRiteMoment(0)">
+            <strong>01</strong> <span>Acolhida à Porta</span>
+          </button>
+          <button type="button" class="step-pill" data-step="1" onclick="focusRiteMoment(1)">
+            <strong>02</strong> <span>Palavra e Ladainha</span>
+          </button>
+          <button type="button" class="step-pill" data-step="2" onclick="focusRiteMoment(2)">
+            <strong>03</strong> <span>Pré-Batismais</span>
+          </button>
+          <button type="button" class="step-pill" data-step="3" onclick="focusRiteMoment(3)">
+            <strong>04</strong> <span>Água, Fé e Batismo</span>
+          </button>
+          <button type="button" class="step-pill" data-step="4" onclick="focusRiteMoment(4)">
+            <strong>05</strong> <span>Ritos Explicativos</span>
+          </button>
+          <button type="button" class="step-pill" data-step="5" onclick="focusRiteMoment(5)">
+            <strong>06</strong> <span>Altar e Bênção Final</span>
+          </button>
+        </div>
+
+        <div class="liturgy-filter-row">
+          <div class="segmented-group" role="group" aria-label="Modo de leitura do rito">
+            <button type="button" class="seg-btn" id="btn-view-full" aria-pressed="true" onclick="setRiteView('full')">Rito completo</button>
+            <button type="button" class="seg-btn" id="btn-view-responses" aria-pressed="false" onclick="setRiteView('responses')">Foco nas respostas</button>
+          </div>
+          <div class="nav-controls">
+            <button type="button" class="btn-secondary" onclick="stepRite(-1)">Anterior</button>
+            <button type="button" class="btn-primary" onclick="stepRite(1)">Próximo momento</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rite-moments" id="rite-moments" data-view="full">
+
+        <!-- MOMENTO 1 -->
+        <article class="rite-moment is-focused" id="rito-1" data-rite-index="0">
+          <div class="rite-moment-header">
+            <div>
+              <span class="rite-num">Momento 01 · Rito de Acolhida</span>
+              <h3>Acolhida à Porta da Igreja</h3>
+            </div>
+          </div>
+          <p class="rubric-note rubric-detail">
+            O celebrante vai até a porta da igreja (ou local de reunião), saúda os pais e padrinhos e recorda a alegria de receber a criança como dom de Deus, fonte de toda a vida.
+          </p>
+          <div class="dialogue-stack">
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Que nome escolhestes para o vosso filho?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais:</span> <span class="child-name-token" data-child-slot>N.</span>
+            </div>
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Que pedis à Igreja de Deus para os vossos filhos?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais:</span> O Batismo.
+            </div>
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span>
+              <p class="prayer-text">Caríssimos pais: pedistes o Batismo para os vossos filhos. Deveis educá-los na fé, para que, observando os mandamentos, amem a Deus e ao próximo, como Cristo nos ensinou. Estais conscientes do compromisso que assumis?</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais:</span> Sim, estamos.
+            </div>
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> E vós, padrinhos, estais decididos a ajudar os pais destas crianças nesta sua missão?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Padrinhos:</span> Sim, estamos.
+            </div>
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Celebrante:</span>
+              <p class="prayer-text"><span class="child-name-token" data-child-slot>N.</span>, é com muita alegria que a comunidade cristã vos recebe. Em seu nome, eu vos assinalo com o sinal da cruz, e, depois de mim, os vossos pais e padrinhos vão também assinalar-vos com o mesmo sinal de Cristo Salvador.</p>
+            </div>
+          </div>
+          <p class="rubric-note rubric-detail" style="margin-top: var(--space-md); margin-bottom: 0;">
+            Em silêncio, o celebrante traça o sinal da cruz na fronte da criança e convida os pais e os padrinhos a fazerem o mesmo gesto. Em seguida, todos caminham em procissão para os lugares junto ao presbitério.
+          </p>
+        </article>
+
+        <!-- MOMENTO 2 -->
+        <article class="rite-moment" id="rito-2" data-rite-index="1">
+          <div class="rite-moment-header">
+            <div>
+              <span class="rite-num">Momento 02 · Liturgia da Palavra</span>
+              <h3>Celebração da Palavra e Ladainha dos Santos</h3>
+            </div>
+          </div>
+          <p class="rubric-note rubric-detail">
+            Todos permanecem sentados para a Primeira Leitura e o Salmo Responsorial. O sacerdote ou diácono proclama o Evangelho e faz uma breve homilia, seguida da Oração dos Fiéis pelas crianças, famílias e comunidade.
+          </p>
+          <div class="dialogue-stack">
+            <div class="dialogue-line">
+              <span class="speaker-tag">Preces da Comunidade:</span> Ao final de cada prece, toda a assembleia responde conforme a invocação proposta pelo celebrante.
+            </div>
+          </div>
+          <div style="margin-top: var(--space-md);">
+            <span class="section-eyebrow">Ladainha dos Santos</span>
+            <div class="litany-grid">
+              <div class="litany-row"><span>Santa Maria, Mãe de Deus</span><span class="litany-resp">Rogai por nós.</span></div>
+              <div class="litany-row"><span>São João Batista</span><span class="litany-resp">Rogai por nós.</span></div>
+              <div class="litany-row"><span>São José</span><span class="litany-resp">Rogai por nós.</span></div>
+              <div class="litany-row"><span>São Pedro e São Paulo</span><span class="litany-resp">Rogai por nós.</span></div>
+              <div class="litany-row"><span>Todos os Santos e Santas de Deus</span><span class="litany-resp">Rogai por nós.</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MOMENTO 3 -->
+        <article class="rite-moment" id="rito-3" data-rite-index="2">
+          <div class="rite-moment-header">
+            <div>
+              <span class="rite-num">Momento 03 · Ritos Pré-Batismais</span>
+              <h3>Oração de Exorcismo e Unção com o Óleo dos Catecúmenos</h3>
+            </div>
+          </div>
+          <div class="dialogue-stack">
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Oração de Exorcismo (Celebrante):</span>
+              <p class="prayer-text">Deus todo-poderoso e eterno, que enviastes ao mundo o vosso Filho para expulsar de nós o poder de Satanás, espírito do mal, e transferir o homem, arrebatado às trevas, para o reino admirável da vossa luz, humildemente Vos pedimos que estas crianças, libertadas da mancha original, se tornem morada do Espírito Santo e templo da vossa glória. Por Nosso Senhor Jesus Cristo, vosso Filho, que é Deus convosco na unidade do Espírito Santo.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+            <div class="dialogue-line">
+              <span class="speaker-tag">Unção Pré-Batismal (Celebrante):</span>
+              <p class="prayer-text">O poder de Cristo Salvador vos fortaleça. Em sinal desse poder vos fazemos esta unção, em nome do mesmo Cristo nosso Senhor, que vive e reina por todos os séculos.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+          </div>
+          <p class="rubric-note rubric-detail" style="margin-top: var(--space-md); margin-bottom: 0;">
+            Cada batizando é ungido no peito com o Óleo dos Catecúmenos. Depois, o celebrante, os pais e os padrinhos aproximam-se do batistério com a criança.
+          </p>
+        </article>
+
+        <!-- MOMENTO 4 -->
+        <article class="rite-moment" id="rito-4" data-rite-index="3">
+          <div class="rite-moment-header">
+            <div>
+              <span class="rite-num">Momento 04 · Rito Essencial</span>
+              <h3>Bênção da Água, Renúncia ao Mal, Profissão de Fé e Batismo</h3>
+            </div>
+          </div>
+          <p class="rubric-note rubric-detail">
+            Junto à fonte batismal, o celebrante recorda o desígnio de Deus que santifica pela água a alma e o corpo e proclama a oração de bênção e invocação do Espírito Santo sobre a água (epiclese).
+          </p>
+          <div class="dialogue-stack">
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Monição (Celebrante):</span>
+              <p class="prayer-text">Caríssimos pais e padrinhos: no sacramento do Batismo, as crianças por vós apresentadas vão receber do amor de Deus uma vida nova, pela água e pelo Espírito Santo. Se, guiados pela fé, estais preparados para assumir esta missão, recordai o vosso Batismo, renunciai agora, de novo, ao pecado e professai a vossa fé em Jesus Cristo, que é a fé da Igreja, na qual as crianças são batizadas.</p>
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Renúncia (Celebrante):</span> Renunciais ao pecado, para viverdes na liberdade dos filhos de Deus?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais e Padrinhos:</span> Sim, renuncio.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Renunciais às seduções do mal, para que o pecado não vos escravize?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais e Padrinhos:</span> Sim, renuncio.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Renunciais a Satanás, que é o autor do mal e pai da mentira?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais e Padrinhos:</span> Sim, renuncio.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Tríplice Profissão de Fé (Celebrante):</span> Credes em Deus, Pai todo-poderoso, criador do céu e da terra?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais e Padrinhos:</span> Sim, creio.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Credes em Jesus Cristo, seu único Filho, Nosso Senhor, que nasceu da Virgem Maria, padeceu e foi sepultado, ressuscitou dos mortos e está sentado à direita do Pai?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais e Padrinhos:</span> Sim, creio.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Credes no Espírito Santo, na santa Igreja católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais e Padrinhos:</span> Sim, creio.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Esta é a nossa fé. Esta é a fé da Igreja, que nos gloriamos de professar, em Jesus Cristo, Nosso Senhor.
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante:</span> Quereis, portanto, que <span class="child-name-token" data-child-slot>N.</span> receba o Batismo na fé da Igreja, que todos, convosco, acabamos de professar?
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Pais e Padrinhos:</span> Sim, queremos.
+            </div>
+
+            <div class="dialogue-line" style="border-left: 4px solid var(--outline);">
+              <span class="speaker-tag">Fórmula Trinitária do Batismo (Celebrante):</span>
+              <p class="prayer-text"><strong><span class="child-name-token" data-child-slot>N.</span>, eu te batizo em nome do Pai, e do Filho, e do Espírito Santo.</strong></p>
+            </div>
+          </div>
+          <p class="rubric-note rubric-detail" style="margin-top: var(--space-md); margin-bottom: 0;">
+            Realiza-se a tríplice imersão na água batismal ou derrama-se três vezes a água sobre a cabeça do batizando.
+          </p>
+        </article>
+
+        <!-- MOMENTO 5 -->
+        <article class="rite-moment" id="rito-5" data-rite-index="4">
+          <div class="rite-moment-header">
+            <div>
+              <span class="rite-num">Momento 05 · Ritos Explicativos</span>
+              <h3>Crisma, Veste Branca, Vela Acesa e «Effetha»</h3>
+            </div>
+          </div>
+          <div class="dialogue-stack">
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Unção com o Santo Crisma (Celebrante):</span>
+              <p class="prayer-text">Deus todo-poderoso, Pai de Nosso Senhor Jesus Cristo, que vos libertou do pecado e vos deu uma vida nova pela água e pelo Espírito Santo, unge-vos com o crisma da salvação, para que, reunidos ao seu povo, permaneçais, eternamente, membros de Cristo sacerdote, profeta e rei.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém. <span class="rubric-detail">(Em seguida, o celebrante unge o alto da cabeça de cada batizado com o santo crisma.)</span>
+            </div>
+
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Imposição da Veste Branca (Celebrante):</span>
+              <p class="prayer-text"><span class="child-name-token" data-child-slot>N.</span>, agora sois nova criatura e estais revestidos de Cristo. Esta veste branca seja para vós símbolo da dignidade cristã. Ajudados pela palavra e pelo exemplo das vossas famílias, conservai-a imaculada até à vida eterna.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Entrega da Vela Acesa (Celebrante):</span> Recebei a luz de Cristo.
+            </div>
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Celebrante (enquanto os padrinhos acendem a vela no Círio Pascal):</span>
+              <p class="prayer-text">A vós, pais e padrinhos, se confia o encargo de velar por esta luz, para que os vossos pequeninos, iluminados por Cristo, vivam sempre como filhos da luz, perseverem na fé e, quando o Senhor vier, possam ir ao seu encontro com todos os Santos, no reino dos céus.</p>
+            </div>
+
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Gesto do «Effetha» (Celebrante com a mão estendida):</span>
+              <p class="prayer-text">O Senhor Jesus, que fez ouvir os surdos e falar os mudos, vos dê a graça de, em breve, poderdes ouvir a sua palavra e professar a fé, para louvor e glória de Deus Pai.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+          </div>
+        </article>
+
+        <!-- MOMENTO 6 -->
+        <article class="rite-moment" id="rito-6" data-rite-index="5">
+          <div class="rite-moment-header">
+            <div>
+              <span class="rite-num">Momento 06 · Conclusão do Rito</span>
+              <h3>Procissão ao Altar, Pai-Nosso, Consagração a Maria e Bênção Solene</h3>
+            </div>
+          </div>
+          <p class="rubric-note rubric-detail">
+            Caminha-se em procissão até ao altar levando acesas as velas dos batizados. Diante da mesa do Senhor, a Igreja reza a oração dos filhos de Deus, expressando a abertura do Batismo à Eucaristia.
+          </p>
+          <div class="dialogue-stack">
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos (Oração do Pai-Nosso):</span>
+              <p class="prayer-text">Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação; mas livrai-nos do mal.</p>
+            </div>
+
+            <div class="dialogue-line">
+              <span class="speaker-tag">Consagração a Nossa Senhora:</span> Cada família oferece uma flor a Maria, colocando-a junto à imagem de Nossa Senhora.
+            </div>
+
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Bênção das Mães (Celebrante):</span>
+              <p class="prayer-text">Deus todo-poderoso, que, por meio do seu Filho Unigênito, nascido da Virgem Santa Maria, alegra as famílias cristãs com a esperança da vida eterna, se digne abençoar estas mães, agradecidas pelo dom de seus filhos, para que perseverem com eles em ação de graças para sempre, em Jesus Cristo, Nosso Senhor.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Bênção dos Pais (Celebrante):</span>
+              <p class="prayer-text">Deus todo-poderoso, que dá a vida no tempo e na eternidade, abençoe os pais destas crianças, para que, juntamente com as esposas, pela palavra e pelo exemplo, sejam para seus filhos as primeiras testemunhas da fé, em Jesus Cristo, Nosso Senhor.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+
+            <div class="dialogue-line long-oration">
+              <span class="speaker-tag">Bênção da Assembleia e Despedida (Celebrante):</span>
+              <p class="prayer-text">Deus todo-poderoso, que, pela água e pelo Espírito Santo, nos fez renascer para a vida eterna, abençoe com infinita bondade estes seus fiéis, para que sejam, sempre e em toda a parte, membros vivos do seu povo e gozem da sua paz. Abençoe-vos Deus todo-poderoso, Pai, Filho e Espírito Santo.</p>
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Amém.
+            </div>
+            <div class="dialogue-line">
+              <span class="speaker-tag">Celebrante ou Diácono:</span> Ide em paz e o Senhor vos acompanhe.
+            </div>
+            <div class="dialogue-line is-response">
+              <span class="speaker-tag">Todos:</span> Graças a Deus.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <h2>Fontes e Referências Pastorais</h2>
+    <p>Conteúdo elaborado com base no <em>Ritual Romano - Celebração do Batismo das Crianças</em>, no <em>Catecismo da Igreja Católica</em> e no Código de Direito Canônico. Confirme com o pároco os procedimentos locais antes da celebração.</p>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Navegação rápida">
+    <a class="mobile-nav-btn" href="index.html#paroquia">
+      <i data-lucide="church" aria-hidden="true"></i>
+      <span>Paróquia</span>
+    </a>
+    <a class="mobile-nav-btn" href="index.html#preparacao">
+      <i data-lucide="users" aria-hidden="true"></i>
+      <span>Encontros</span>
+    </a>
+    <a class="mobile-nav-btn" href="index.html#simbolos">
+      <i data-lucide="flame" aria-hidden="true"></i>
+      <span>Símbolos</span>
+    </a>
+    <a class="mobile-nav-btn is-active" href="celebracao.html" aria-current="page">
+      <i data-lucide="book-open" aria-hidden="true"></i>
+      <span>Celebração</span>
+    </a>
+  </nav>
+
+  <api-shim></api-shim>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
