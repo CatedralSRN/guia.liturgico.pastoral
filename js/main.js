@@ -59,6 +59,8 @@
     let appState = {
       riteIndex: 0,
       riteView: `full`,
+      riteFormat: `multiple`,
+      riteMassWording: `multiple`,
       activeSymbol: `agua`,
       checklist: { c1: false, c2: false, c3: false, c4: false, c5: false, c6: false }
     };
@@ -103,6 +105,54 @@
       if (btnFull) btnFull.setAttribute(`aria-pressed`, appState.riteView === `full` ? `true` : `false`);
       if (btnResp) btnResp.setAttribute(`aria-pressed`, appState.riteView === `responses` ? `true` : `false`);
       persistState();
+    }
+
+    function setRiteFormat(mode) {
+      appState.riteFormat = mode === `single` || mode === `mass` ? mode : `multiple`;
+      const moments = document.getElementById(`rite-moments`);
+      if (moments) moments.setAttribute(`data-format`, appState.riteFormat);
+
+      document.querySelectorAll(`[data-rite-format]`).forEach(function (button) {
+        const isCurrent = button.dataset.riteFormat === appState.riteFormat;
+        button.classList.toggle(`is-current`, isCurrent);
+        button.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
+      });
+      document.querySelectorAll(`[data-format-panel]`).forEach(function (panel) {
+        panel.hidden = panel.dataset.formatPanel !== appState.riteFormat;
+      });
+      document.querySelectorAll(`[data-mass-wording]`).forEach(function (button) {
+        const isCurrent = button.dataset.massWording === appState.riteMassWording;
+        button.classList.toggle(`is-current`, isCurrent);
+        button.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
+      });
+      updateRiteWording();
+      document.querySelectorAll(`[data-rite-only]`).forEach(function (item) {
+        item.hidden = item.dataset.riteOnly === `mass`
+          ? appState.riteFormat !== `mass`
+          : appState.riteFormat === `mass`;
+      });
+      persistState();
+    }
+
+    function setMassWording(mode) {
+      appState.riteMassWording = mode === `single` ? `single` : `multiple`;
+      updateRiteWording();
+      document.querySelectorAll(`[data-mass-wording]`).forEach(function (button) {
+        const isCurrent = button.dataset.massWording === appState.riteMassWording;
+        button.classList.toggle(`is-current`, isCurrent);
+        button.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
+      });
+      persistState();
+    }
+
+    function updateRiteWording() {
+      const wording = appState.riteFormat === `single` ||
+        (appState.riteFormat === `mass` && appState.riteMassWording === `single`)
+        ? `single`
+        : `multiple`;
+      document.querySelectorAll(`[data-wording]`).forEach(function (item) {
+        item.hidden = item.dataset.wording !== wording;
+      });
     }
 
     function selectLectio(encounterNum, stepIdx, clickedBtn) {
@@ -278,6 +328,7 @@
       if (document.querySelector(`.rite-moment`)) {
         focusRiteMoment(appState.riteIndex, true);
         setRiteView(appState.riteView);
+        setRiteFormat(appState.riteFormat);
       }
       if (document.getElementById(`symbol-detail-card`)) {
         selectSymbol(appState.activeSymbol, null);

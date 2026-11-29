@@ -41,8 +41,48 @@
         <span class="section-eyebrow">Ritual Romano · Dia da Celebração</span>
         <h2 id="heading-celebracao">Roteiro Completo do Rito Batismal</h2>
         <p>
-          Acompanhe passo a passo a celebração na igreja. Você pode visualizar o rito completo ou filtrar para destacar rapidamente as respostas de pais, padrinhos e assembleia.
+          Escolha a forma da celebração e acompanhe o rito. Os textos são um roteiro de apoio; confirme as fórmulas e a ordem com a equipe celebrativa.
         </p>
+      </div>
+
+      <div class="rite-format-picker" role="group" aria-label="Forma da celebração">
+        <span class="section-eyebrow">Como será celebrado o Batismo?</span>
+        <div class="rite-format-options">
+          <button type="button" class="rite-format-btn is-current" data-rite-format="multiple" aria-controls="format-guide-multiple" aria-pressed="true" onclick="setRiteFormat('multiple')">
+            Batismo de várias crianças
+          </button>
+          <button type="button" class="rite-format-btn" data-rite-format="single" aria-controls="format-guide-single" aria-pressed="false" onclick="setRiteFormat('single')">
+            Batismo de uma criança
+          </button>
+          <button type="button" class="rite-format-btn" data-rite-format="mass" aria-controls="format-guide-mass" aria-pressed="false" onclick="setRiteFormat('mass')">
+            Batismo na Missa
+          </button>
+        </div>
+        <div class="rite-format-guide" id="rite-format-guide" aria-live="polite">
+          <section class="rite-format-panel" id="format-guide-multiple" data-format-panel="multiple">
+            <h3>Batismo de várias crianças</h3>
+            <p>Este é o roteiro comunitário: as respostas e orações são feitas em conjunto, e cada criança é chamada pelo nome nos momentos próprios. A água é abençoada uma vez para a celebração, e o ministro batiza cada criança individualmente.</p>
+          </section>
+          <section class="rite-format-panel" id="format-guide-single" data-format-panel="single" hidden>
+            <h3>Batismo de uma criança</h3>
+            <p>A sequência dos ritos é a mesma. O roteiro ajusta referências genéricas à criança para o singular; pais, padrinhos e assembleia continuam respondendo juntos. Confira a redação oficial das fórmulas no Ritual usado pela paróquia.</p>
+          </section>
+          <section class="rite-format-panel" id="format-guide-mass" data-format-panel="mass" hidden>
+            <h3>Batismo durante a Missa</h3>
+            <div class="rite-mass-count" role="group" aria-label="Número de crianças na Missa">
+              <span class="section-eyebrow">Ajustar as referências do roteiro:</span>
+              <button type="button" class="rite-count-btn is-current" data-mass-wording="multiple" aria-pressed="true" onclick="setMassWording('multiple')">Várias crianças</button>
+              <button type="button" class="rite-count-btn" data-mass-wording="single" aria-pressed="false" onclick="setMassWording('single')">Uma criança</button>
+            </div>
+            <ol>
+              <li><strong>Antes da Missa:</strong> acolhida da família e assinalação da criança, conforme o rito e a orientação do celebrante.</li>
+              <li><strong>Liturgia da Palavra:</strong> a Missa segue com leituras e homilia; o rito batismal é integrado à celebração, normalmente após a homilia.</li>
+              <li><strong>Rito do Batismo:</strong> seguem-se os ritos próprios, incluindo preces, profissão de fé, água, Batismo e sinais explicativos, conforme o Ritual.</li>
+              <li><strong>Continuação da Missa:</strong> a celebração prossegue com a oração dos fiéis e a liturgia eucarística; bênçãos e despedida seguem a orientação litúrgica local.</li>
+            </ol>
+            <p class="rite-format-caution">O número de crianças não altera essa integração: pode haver uma ou várias. A ordem exata, inclusive a profissão de fé e o momento das bênçãos, deve ser confirmada com o sacerdote ou diácono e no Ritual usado pela diocese.</p>
+          </section>
+        </div>
       </div>
 
       <div class="liturgy-toolbar" role="region" aria-label="Controle ao vivo do rito">
@@ -68,7 +108,9 @@
             <strong>05</strong> <span>Ritos Explicativos</span>
           </button>
           <button type="button" class="step-pill" data-step="5" onclick="focusRiteMoment(5)">
-            <strong>06</strong> <span>Altar e Bênção Final</span>
+            <strong>06</strong>
+            <span data-rite-only="standalone">Altar e Bênção Final</span>
+            <span data-rite-only="mass" hidden>Continuação da Missa</span>
           </button>
         </div>
 
@@ -99,26 +141,34 @@
           </p>
           <div class="dialogue-stack">
             <div class="dialogue-line">
-              <span class="speaker-tag">Celebrante:</span> Que nome escolhestes para o vosso filho?
+              <span class="speaker-tag">Celebrante:</span> Que nome escolhestes para esta criança?
             </div>
             <div class="dialogue-line is-response">
               <span class="speaker-tag">Pais:</span> <span class="child-name-token" data-child-slot>N.</span>
             </div>
             <div class="dialogue-line">
-              <span class="speaker-tag">Celebrante:</span> Que pedis à Igreja de Deus para os vossos filhos?
+              <span class="speaker-tag">Celebrante:</span>
+              <span data-wording="multiple">Que pedis à Igreja de Deus para os vossos filhos?</span>
+              <span data-wording="single" hidden>Que pedis à Igreja de Deus para esta criança?</span>
             </div>
             <div class="dialogue-line is-response">
               <span class="speaker-tag">Pais:</span> O Batismo.
             </div>
             <div class="dialogue-line">
               <span class="speaker-tag">Celebrante:</span>
-              <p class="prayer-text">Caríssimos pais: pedistes o Batismo para os vossos filhos. Deveis educá-los na fé, para que, observando os mandamentos, amem a Deus e ao próximo, como Cristo nos ensinou. Estais conscientes do compromisso que assumis?</p>
+              <p class="prayer-text">Caríssimos pais:
+                <span data-wording="multiple">pedistes o Batismo para os vossos filhos. Deveis educá-los na fé, para que, observando os mandamentos, amem a Deus e ao próximo, como Cristo nos ensinou.</span>
+                <span data-wording="single" hidden>pedistes o Batismo para esta criança. Deveis educá-la na fé, para que, observando os mandamentos, ame a Deus e ao próximo, como Cristo nos ensinou.</span>
+                Estais conscientes do compromisso que assumis?
+              </p>
             </div>
             <div class="dialogue-line is-response">
               <span class="speaker-tag">Pais:</span> Sim, estamos.
             </div>
             <div class="dialogue-line">
-              <span class="speaker-tag">Celebrante:</span> E vós, padrinhos, estais decididos a ajudar os pais destas crianças nesta sua missão?
+              <span class="speaker-tag">Celebrante:</span>
+              <span data-wording="multiple">E vós, padrinhos, estais decididos a ajudar os pais destas crianças nesta sua missão?</span>
+              <span data-wording="single" hidden>E vós, padrinhos, estais decididos a ajudar os pais desta criança nesta sua missão?</span>
             </div>
             <div class="dialogue-line is-response">
               <span class="speaker-tag">Padrinhos:</span> Sim, estamos.
@@ -142,7 +192,9 @@
             </div>
           </div>
           <p class="rubric-note rubric-detail">
-            Todos permanecem sentados para a Primeira Leitura e o Salmo Responsorial. O sacerdote ou diácono proclama o Evangelho e faz uma breve homilia, seguida da Oração dos Fiéis pelas crianças, famílias e comunidade.
+            Todos permanecem sentados para a Primeira Leitura e o Salmo Responsorial. O sacerdote ou diácono proclama o Evangelho e faz uma breve homilia, seguida da Oração dos Fiéis
+            <span data-wording="multiple">pelas crianças, famílias e comunidade.</span>
+            <span data-wording="single" hidden>pela criança, sua família e comunidade.</span>
           </p>
           <div class="dialogue-stack">
             <div class="dialogue-line">
@@ -172,7 +224,11 @@
           <div class="dialogue-stack">
             <div class="dialogue-line long-oration">
               <span class="speaker-tag">Oração de Exorcismo (Celebrante):</span>
-              <p class="prayer-text">Deus todo-poderoso e eterno, que enviastes ao mundo o vosso Filho para expulsar de nós o poder de Satanás, espírito do mal, e transferir o homem, arrebatado às trevas, para o reino admirável da vossa luz, humildemente Vos pedimos que estas crianças, libertadas da mancha original, se tornem morada do Espírito Santo e templo da vossa glória. Por Nosso Senhor Jesus Cristo, vosso Filho, que é Deus convosco na unidade do Espírito Santo.</p>
+              <p class="prayer-text">Deus todo-poderoso e eterno, que enviastes ao mundo o vosso Filho para expulsar de nós o poder de Satanás, espírito do mal, e transferir o homem, arrebatado às trevas, para o reino admirável da vossa luz, humildemente Vos pedimos que
+                <span data-wording="multiple">estas crianças, libertadas da mancha original, se tornem morada</span>
+                <span data-wording="single" hidden>esta criança, libertada da mancha original, se torne morada</span>
+                do Espírito Santo e templo da vossa glória. Por Nosso Senhor Jesus Cristo, vosso Filho, que é Deus convosco na unidade do Espírito Santo.
+              </p>
             </div>
             <div class="dialogue-line is-response">
               <span class="speaker-tag">Todos:</span> Amém.
@@ -204,7 +260,13 @@
           <div class="dialogue-stack">
             <div class="dialogue-line long-oration">
               <span class="speaker-tag">Monição (Celebrante):</span>
-              <p class="prayer-text">Caríssimos pais e padrinhos: no sacramento do Batismo, as crianças por vós apresentadas vão receber do amor de Deus uma vida nova, pela água e pelo Espírito Santo. Se, guiados pela fé, estais preparados para assumir esta missão, recordai o vosso Batismo, renunciai agora, de novo, ao pecado e professai a vossa fé em Jesus Cristo, que é a fé da Igreja, na qual as crianças são batizadas.</p>
+              <p class="prayer-text">Caríssimos pais e padrinhos: no sacramento do Batismo,
+                <span data-wording="multiple">as crianças por vós apresentadas vão receber</span>
+                <span data-wording="single" hidden>a criança por vós apresentada vai receber</span>
+                do amor de Deus uma vida nova, pela água e pelo Espírito Santo. Se, guiados pela fé, estais preparados para assumir esta missão, recordai o vosso Batismo, renunciai agora, de novo, ao pecado e professai a vossa fé em Jesus Cristo, que é a fé da Igreja, na qual
+                <span data-wording="multiple">as crianças são batizadas.</span>
+                <span data-wording="single" hidden>a criança é batizada.</span>
+              </p>
             </div>
 
             <div class="dialogue-line">
@@ -303,11 +365,15 @@
             </div>
             <div class="dialogue-line long-oration">
               <span class="speaker-tag">Celebrante (enquanto os padrinhos acendem a vela no Círio Pascal):</span>
-              <p class="prayer-text">A vós, pais e padrinhos, se confia o encargo de velar por esta luz, para que os vossos pequeninos, iluminados por Cristo, vivam sempre como filhos da luz, perseverem na fé e, quando o Senhor vier, possam ir ao seu encontro com todos os Santos, no reino dos céus.</p>
+              <p class="prayer-text">A vós, pais e padrinhos, se confia o encargo de velar por esta luz, para que
+                <span data-wording="multiple">os vossos pequeninos, iluminados por Cristo, vivam sempre como filhos da luz, perseverem na fé e, quando o Senhor vier, possam ir ao seu encontro</span>
+                <span data-wording="single" hidden>esta criança, iluminada por Cristo, viva sempre como filha da luz, persevere na fé e, quando o Senhor vier, possa ir ao seu encontro</span>
+                com todos os Santos, no reino dos céus.
+              </p>
             </div>
 
             <div class="dialogue-line long-oration">
-              <span class="speaker-tag">Gesto do «Effetha» (Celebrante com a mão estendida):</span>
+              <span class="speaker-tag">Gesto opcional do «Effetha» (Celebrante com a mão estendida):</span>
               <p class="prayer-text">O Senhor Jesus, que fez ouvir os surdos e falar os mudos, vos dê a graça de, em breve, poderdes ouvir a sua palavra e professar a fé, para louvor e glória de Deus Pai.</p>
             </div>
             <div class="dialogue-line is-response">
@@ -321,25 +387,38 @@
           <div class="rite-moment-header">
             <div>
               <span class="rite-num">Momento 06 · Conclusão do Rito</span>
-              <h3>Procissão ao Altar, Pai-Nosso, Consagração a Maria e Bênção Solene</h3>
+              <h3>
+                <span data-rite-only="standalone">Procissão ao Altar, Pai-Nosso, Consagração a Maria e Bênção Solene</span>
+                <span data-rite-only="mass" hidden>Continuação da Missa e Bênção Solene</span>
+              </h3>
             </div>
           </div>
           <p class="rubric-note rubric-detail">
-            Caminha-se em procissão até ao altar levando acesas as velas dos batizados. Diante da mesa do Senhor, a Igreja reza a oração dos filhos de Deus, expressando a abertura do Batismo à Eucaristia.
+            <span data-rite-only="standalone">
+              <span data-wording="multiple">Caminha-se em procissão até ao altar levando acesas as velas dos batizados. Diante da mesa do Senhor, a Igreja reza a oração dos filhos de Deus, expressando a abertura do Batismo à Eucaristia.</span>
+              <span data-wording="single" hidden>Caminha-se em procissão até ao altar levando acesa a vela da criança batizada. Diante da mesa do Senhor, a Igreja reza a oração dos filhos de Deus, expressando a abertura do Batismo à Eucaristia.</span>
+            </span>
+            <span data-rite-only="mass" hidden>Concluídos os ritos batismais, a Missa prossegue no ponto indicado pelo celebrante. O Pai-Nosso acontece no lugar próprio da liturgia eucarística; as bênçãos e a despedida seguem o Ritual e a orientação local.</span>
           </p>
           <div class="dialogue-stack">
-            <div class="dialogue-line is-response">
+            <div class="dialogue-line is-response" data-rite-only="standalone">
               <span class="speaker-tag">Todos (Oração do Pai-Nosso):</span>
               <p class="prayer-text">Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação; mas livrai-nos do mal.</p>
             </div>
 
-            <div class="dialogue-line">
-              <span class="speaker-tag">Consagração a Nossa Senhora:</span> Cada família oferece uma flor a Maria, colocando-a junto à imagem de Nossa Senhora.
+            <p class="rubric-note rubric-detail" data-rite-only="mass" hidden>Na Missa, não se repete aqui o Pai-Nosso: a assembleia o reza uma vez, no momento próprio da liturgia eucarística.</p>
+
+            <div class="dialogue-line" data-rite-only="standalone">
+              <span class="speaker-tag">Devoção local (se prevista):</span> Cada família pode oferecer uma flor a Maria, colocando-a junto à imagem de Nossa Senhora.
             </div>
 
             <div class="dialogue-line long-oration">
               <span class="speaker-tag">Bênção das Mães (Celebrante):</span>
-              <p class="prayer-text">Deus todo-poderoso, que, por meio do seu Filho Unigênito, nascido da Virgem Santa Maria, alegra as famílias cristãs com a esperança da vida eterna, se digne abençoar estas mães, agradecidas pelo dom de seus filhos, para que perseverem com eles em ação de graças para sempre, em Jesus Cristo, Nosso Senhor.</p>
+              <p class="prayer-text">Deus todo-poderoso, que, por meio do seu Filho Unigênito, nascido da Virgem Santa Maria, alegra as famílias cristãs com a esperança da vida eterna, se digne abençoar estas mães,
+                <span data-wording="multiple">agradecidas pelo dom de seus filhos, para que perseverem com eles</span>
+                <span data-wording="single" hidden>agradecidas pelo dom desta criança, para que perseverem com ela</span>
+                em ação de graças para sempre, em Jesus Cristo, Nosso Senhor.
+              </p>
             </div>
             <div class="dialogue-line is-response">
               <span class="speaker-tag">Todos:</span> Amém.
@@ -347,7 +426,11 @@
 
             <div class="dialogue-line long-oration">
               <span class="speaker-tag">Bênção dos Pais (Celebrante):</span>
-              <p class="prayer-text">Deus todo-poderoso, que dá a vida no tempo e na eternidade, abençoe os pais destas crianças, para que, juntamente com as esposas, pela palavra e pelo exemplo, sejam para seus filhos as primeiras testemunhas da fé, em Jesus Cristo, Nosso Senhor.</p>
+              <p class="prayer-text">Deus todo-poderoso, que dá a vida no tempo e na eternidade, abençoe os pais
+                <span data-wording="multiple">destas crianças, para que, juntamente com as esposas, pela palavra e pelo exemplo, sejam para seus filhos</span>
+                <span data-wording="single" hidden>desta criança, para que, juntamente com suas esposas, pela palavra e pelo exemplo, sejam para ela</span>
+                as primeiras testemunhas da fé, em Jesus Cristo, Nosso Senhor.
+              </p>
             </div>
             <div class="dialogue-line is-response">
               <span class="speaker-tag">Todos:</span> Amém.

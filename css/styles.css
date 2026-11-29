@@ -463,6 +463,95 @@
       font-weight: 500;
     }
 
+    .rite-format-picker {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+    }
+    .rite-format-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .rite-format-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font: 600 0.9rem var(--font-label);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .rite-format-btn.is-current {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .rite-format-guide {
+      padding: var(--space-md);
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+    }
+    .rite-format-panel h3 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--on-surface);
+    }
+    .rite-format-panel p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .rite-format-panel ol {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+      padding-left: 1.25rem;
+    }
+    .rite-format-panel li {
+      padding-left: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .rite-format-panel .rite-format-caution {
+      margin-top: var(--space-md);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+    .rite-mass-count {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .rite-mass-count .section-eyebrow {
+      width: 100%;
+      margin-bottom: 0;
+    }
+    .rite-count-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font: 600 0.85rem var(--font-label);
+      cursor: pointer;
+    }
+    .rite-count-btn.is-current {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
     /* Live Liturgy Stepper & Controls */
     .liturgy-toolbar {
       background-color: var(--surface-container-low);
@@ -1319,6 +1408,8 @@
       .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
       .encounter-card, .symbol-detail-card, .checklist-card { padding: var(--space-lg) var(--space-md); }
       .lectio-tabs { grid-template-columns: 1fr; }
+      .rite-format-options { grid-template-columns: 1fr; }
+      .rite-format-picker, .rite-format-guide { padding: var(--space-md); }
     }
 
     /* Scroll reveal (progressive: visible by default if JS off, animates once when enabled) */
