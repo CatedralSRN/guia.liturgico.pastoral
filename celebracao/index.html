@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=rite-scripts-v1">
+  <link rel="stylesheet" href="../css/styles.css?v=celebracao-construcao-v2">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <header class="title-band">
@@ -40,6 +41,20 @@
     </div>
   </header>
 
+  <nav class="top-nav" aria-label="Navegação principal">
+    <div class="top-nav-inner">
+      <div class="nav-links">
+        <a class="nav-link" data-return-section="paroquia" href="../index.html#paroquia">Paróquia</a>
+        <a class="nav-link" data-return-section="encontros" href="../index.html#preparacao">
+          <span data-menu-label data-home-label="Encontros I e II" data-formacao-label="Roteiros I e II">Encontros I e II</span>
+        </a>
+        <a class="nav-link" data-return-section="simbolos" href="../index.html#simbolos">Símbolos</a>
+        <a class="nav-link" data-return-section="pastoral" href="../index.html#pastoral">Orientações</a>
+        <a class="nav-link is-active" data-current-celebration href="./?origem=inicio" aria-current="page">Dia da Celebração</a>
+      </div>
+    </div>
+  </nav>
+
   <main class="page-grid construction-main">
     <section class="construction-card" aria-labelledby="construction-title">
       <div class="construction-art">
@@ -59,14 +74,59 @@
     </section>
   </main>
 
+  <nav class="mobile-bottom-nav mobile-bottom-nav--five" aria-label="Navegação rápida do guia">
+    <a class="mobile-nav-btn" data-return-section="paroquia" href="../index.html#paroquia">
+      <i data-lucide="church" aria-hidden="true"></i>
+      <span>Paróquia</span>
+    </a>
+    <a class="mobile-nav-btn" data-return-section="encontros" href="../index.html#preparacao">
+      <i data-lucide="users" aria-hidden="true"></i>
+      <span data-menu-label data-home-label="Encontros" data-formacao-label="Roteiros">Encontros</span>
+    </a>
+    <a class="mobile-nav-btn" data-return-section="simbolos" href="../index.html#simbolos">
+      <i data-lucide="flame" aria-hidden="true"></i>
+      <span>Símbolos</span>
+    </a>
+    <a class="mobile-nav-btn" data-return-section="pastoral" href="../index.html#pastoral">
+      <i data-lucide="heart" aria-hidden="true"></i>
+      <span>Orientações</span>
+    </a>
+    <a class="mobile-nav-btn is-active" data-current-celebration href="./?origem=inicio" aria-current="page">
+      <i data-lucide="book-open" aria-hidden="true"></i>
+      <span>Celebração</span>
+    </a>
+  </nav>
+
   <script>
     const returnLink = document.getElementById("return-link");
     const cameFromFormation = new URLSearchParams(window.location.search).get("origem") === "formacao";
+    const returnPage = cameFromFormation ? "../formacao/" : "../index.html";
+    const sections = {
+      paroquia: "paroquia",
+      encontros: cameFromFormation ? "formacao" : "preparacao",
+      simbolos: "simbolos",
+      pastoral: "pastoral"
+    };
 
     if (cameFromFormation) {
       returnLink.href = "../formacao/";
       returnLink.textContent = "Voltar à formação";
     }
+
+    document.querySelectorAll("[data-return-section]").forEach(link => {
+      const section = link.dataset.returnSection;
+      link.href = `${returnPage}#${sections[section]}`;
+    });
+
+    document.querySelectorAll("[data-menu-label]").forEach(label => {
+      const labelKey = cameFromFormation ? "formacaoLabel" : "homeLabel";
+      label.textContent = label.dataset[labelKey];
+    });
+
+    document.querySelectorAll("[data-current-celebration]").forEach(link => {
+      link.href = `./?origem=${cameFromFormation ? "formacao" : "inicio"}`;
+    });
   </script>
+  <script src="../js/main.js?v=rite-scripts-v1" defer></script>
 </body>
 </html>
