@@ -740,6 +740,7 @@
       display: grid;
       gap: var(--space-xl);
     }
+    .rite-script[hidden] { display: none; }
     .print-document-heading { display: none; }
     .rite-moment {
       background-color: var(--surface-container-low);

@@ -66,22 +66,18 @@
     const RITE_FORMATS = {
       multiple: {
         label: `Fora da Missa · várias crianças`,
-        wording: `multiple`,
         mass: false
       },
       single: {
         label: `Fora da Missa · uma criança`,
-        wording: `single`,
         mass: false
       },
       'mass-multiple': {
         label: `Na Missa · várias crianças`,
-        wording: `multiple`,
         mass: true
       },
       'mass-single': {
         label: `Na Missa · uma criança`,
-        wording: `single`,
         mass: true
       }
     };
@@ -110,7 +106,8 @@
         pill.classList.toggle(`is-current`, i === clamped);
       });
 
-      const moments = document.querySelectorAll(`.rite-moment`);
+      const activeScript = document.querySelector(`[data-rite-script="${appState.riteFormat}"]`);
+      const moments = activeScript ? activeScript.querySelectorAll(`.rite-moment`) : [];
       moments.forEach(function (m, i) {
         m.classList.toggle(`is-focused`, i === clamped);
       });
@@ -127,8 +124,9 @@
     // Switch between the complete ritual text and the response-focused reading view.
     function setRiteView(mode) {
       appState.riteView = mode === `responses` ? `responses` : `full`;
-      const container = document.getElementById(`rite-moments`);
-      if (container) container.setAttribute(`data-view`, appState.riteView);
+      document.querySelectorAll(`.rite-script`).forEach(function (script) {
+        script.setAttribute(`data-view`, appState.riteView);
+      });
       const btnFull = document.getElementById(`btn-view-full`);
       const btnResp = document.getElementById(`btn-view-responses`);
       if (btnFull) btnFull.setAttribute(`aria-pressed`, appState.riteView === `full` ? `true` : `false`);
@@ -142,8 +140,6 @@
         ? mode
         : `multiple`;
       const selectedFormat = RITE_FORMATS[appState.riteFormat];
-      const moments = document.getElementById(`rite-moments`);
-      if (moments) moments.setAttribute(`data-format`, appState.riteFormat);
 
       document.querySelectorAll(`[data-rite-format]`).forEach(function (button) {
         const isCurrent = button.dataset.riteFormat === appState.riteFormat;
@@ -153,35 +149,22 @@
       document.querySelectorAll(`[data-format-panel]`).forEach(function (panel) {
         panel.hidden = panel.dataset.formatPanel !== appState.riteFormat;
       });
-      updateRiteWording();
+      // Each format is a complete, independently editable script in celebracao.html.
+      document.querySelectorAll(`[data-rite-script]`).forEach(function (script) {
+        script.hidden = script.dataset.riteScript !== appState.riteFormat;
+      });
       updateRiteFormatStatus();
       document.querySelectorAll(`[data-rite-only]`).forEach(function (item) {
         item.hidden = (item.dataset.riteOnly === `mass`) !== selectedFormat.mass;
       });
-      persistState();
-    }
-
-    // Apply the selected singular/plural wording throughout the rite.
-    function updateRiteWording() {
-      const wording = RITE_FORMATS[appState.riteFormat].wording;
-      document.querySelectorAll(`[data-wording]`).forEach(function (item) {
-        item.hidden = item.dataset.wording !== wording;
-      });
+      focusRiteMoment(appState.riteIndex, true);
     }
 
     // Announce the active format so the user can see which rite is currently displayed.
     function updateRiteFormatStatus() {
       const status = document.getElementById(`rite-format-status`);
-      const printTitle = document.getElementById(`rite-print-title`);
-      const printSubtitle = document.getElementById(`rite-print-subtitle`);
       const selectedFormat = RITE_FORMATS[appState.riteFormat];
       if (status) status.textContent = `Roteiro selecionado: ` + selectedFormat.label + `.`;
-      if (printTitle) printTitle.textContent = `Batismo das Crianças · ` + selectedFormat.label;
-      if (printSubtitle) {
-        printSubtitle.textContent = selectedFormat.mass
-          ? `Rito batismal; as demais partes da Missa seguem o Missal. Confirme a ordem com a equipe celebrativa.`
-          : `Roteiro completo de apoio pastoral. Confirme as fórmulas e a ordem com a equipe celebrativa.`;
-      }
     }
 
     // Render a selected Lectio Divina reflection and update its tab state.

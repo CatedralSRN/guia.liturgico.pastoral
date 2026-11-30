@@ -28,9 +28,9 @@ A página oferece:
 
 ## Manutenção do roteiro da celebração
 
-Em `index.html`, a seção `#pastoral` mantém as orientações canônicas separadas dos percursos e prazos locais; confirme estes últimos com a secretaria paroquial antes de atualizá-los. Em `celebracao.html`, os painéis `data-format-panel` identificam cada roteiro pronto. O conteúdo do rito usa pares `data-wording="multiple"` e `data-wording="single"`; mantenha cada par completo ao editar uma oração ou rubrica. Trechos `data-rite-only` distinguem a celebração fora da Missa da celebração integrada à Missa.
+Em `index.html`, a seção `#pastoral` mantém as orientações canônicas separadas dos percursos e prazos locais; confirme estes últimos com a secretaria paroquial antes de atualizá-los. Em `celebracao.html`, procure os comentários `ROTEIRO 1/4` a `ROTEIRO 4/4`: cada bloco contém um texto completo e independente para a combinação escolhida (uma ou várias crianças, fora ou dentro da Missa). Edite diretamente o roteiro correspondente e preserve os atributos `data-rite-index`, usados pela navegação dos seis momentos.
 
-Em `js/main.js`, `setRiteFormat` e `updateRiteWording` controlam a seleção e os textos exibidos. O material é um roteiro de apoio e deve ser conferido com o Ritual aprovado e a equipe celebrativa.
+Em `js/main.js`, `setRiteFormat` apenas seleciona o bloco HTML e as orientações correspondentes; não compõe nem altera as orações. O material é um roteiro de apoio e deve ser conferido com o Ritual aprovado e a equipe celebrativa.
 
 ## Imagens
 
