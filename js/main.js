@@ -238,8 +238,9 @@
       if (!data || !card) return;
       appState.activeSymbol = key;
 
+      const reduceMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
       card.style.opacity = `0`;
-      card.style.transform = `translateY(6px)`;
+      card.style.transform = reduceMotion ? `none` : `translateY(6px)`;
       card.innerHTML =
         `<div class="symbol-detail-top">` +
           `<div class="symbol-art-stage">` + data.svg + `</div>` +
@@ -260,7 +261,7 @@
       });
       requestAnimationFrame(function () {
         card.style.opacity = `1`;
-        card.style.transform = `translateY(0)`;
+        card.style.transform = `none`;
       });
       if (clickedBtn) persistState();
     }

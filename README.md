@@ -15,7 +15,7 @@ O projeto não depende de processo de compilação. A página pode ser aberta di
 
 ## Layout
 
-Os estilos partem de uma base para celular. Os layouts em duas colunas e os recursos mais amplos são ativados a partir de `820px`.
+Os estilos partem de uma base para celular. Os layouts em duas colunas e os recursos mais amplos são ativados a partir de `820px`; cabeçalhos, áreas seguras do aparelho e navegação se adaptam a celulares, tablets e computadores.
 
 A página oferece:
 
