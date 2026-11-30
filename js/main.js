@@ -1,21 +1,23 @@
     /*
-     * Shared interactions for index.html and celebracao.html.
+     * Shared interactions for index.html, formacao/index.html, and celebracao.html.
      * Each feature checks for its own page elements so both pages can use this file.
      */
 
     // Content for the two Lectio Divina panels, indexed by encounter and step.
     const LECTIO_DATA = {
       1: [
-        `<strong>O que o texto diz?</strong> Jesus ressuscitado envia os onze discípulos com toda autoridade no céu e na terra: fazer discípulos entre todas as nações, batizá-los em nome do Pai, do Filho e do Espírito Santo e ensinar tudo o que ordenou, prometendo estar conosco todos os dias.`,
-        `<strong>O que Deus nos fala?</strong> O Batismo não nasce de uma simples iniciativa social, mas de um mandato do próprio Jesus. Ao pedir o Batismo para uma criança, a família e a comunidade participam dessa mesma missão de fazer discípulos na companhia viva do Senhor.`,
-        `<strong>O que respondemos ao Senhor?</strong> "Senhor Jesus, Tu prometeste estar conosco todos os dias até o fim dos tempos. Agradecemos pelo nosso próprio Batismo e Te confiamos estas crianças, seus pais e seus padrinhos."`,
-        `<strong>Compromisso concreto:</strong> Acolher o Batismo como o primeiro passo de um discipulado que continua em casa pela oração diária, pela leitura do Evangelho e pela participação na comunidade.`
+        `<p><strong>O que o texto diz em si?</strong> Quais palavras, verbos ou gestos de Jesus mais chamam a minha atenção nesta passagem?</p>`,
+        `<p><strong>O que essa passagem diz para mim hoje?</strong> Como o pedido de “fazer discípulos” e “ensinar a observar” toca a minha realidade como pai, mãe, padrinho ou madrinha?</p>`,
+        `<p><strong>O que essa Palavra me leva a dizer a Deus?</strong> Diante da missão de acompanhar uma criança na fé, o que eu quero pedir, agradecer ou confiar ao Senhor hoje?</p>`,
+        `<p><strong>Como esta Palavra me convida a contemplar?</strong> Ao ouvir a promessa de Jesus — “estarei convosco todos os dias” —, o que se transforma em minha maneira de olhar a caminhada de fé da criança?</p>`,
+        `<p><strong>Que compromisso concreto assumo?</strong> Que atitude simples posso viver nesta semana para ajudar a criança a crescer na amizade com Jesus?</p>`
       ],
       2: [
-        `<strong>O que o texto diz?</strong> São Paulo dobra os joelhos diante do Pai, de quem toda família no céu e na terra recebe o nome, pedindo que Ele nos fortaleça interiormente pelo Espírito e que Cristo habite pela fé em nossos corações, enraizados e alicerçados no amor.`,
-        `<strong>O que Deus nos fala?</strong> Toda família encontra sua força verdadeira quando deixa Cristo habitar o lar pela fé. É nesse chão firme do amor que pais e padrinhos sustentam o crescimento humano e espiritual da criança.`,
-        `<strong>O que respondemos ao Senhor?</strong> "Pai de bondade, fortalece pelo teu Espírito o interior de nossas famílias. Que Cristo habite em nossas casas pela fé, pela paciência e pelo amor gratuito."`,
-        `<strong>Compromisso concreto:</strong> Cultivar no dia a dia gestos simples que revelem a presença de Cristo no lar, além da proximidade verdadeira entre padrinhos, afilhados e pais.`
+        `<p><strong>O que o texto diz em si?</strong> O que São Paulo pede ao Pai em favor das famílias e quais expressões mais tocam o meu coração?</p>`,
+        `<p><strong>O que essa passagem diz para mim hoje?</strong> O que significa, na prática, criar uma criança “enraizada e alicerçada no amor” dentro da nossa casa e na convivência com os padrinhos?</p>`,
+        `<p><strong>O que essa Palavra me leva a dizer a Deus?</strong> Que força interior eu peço ao Espírito Santo hoje para nossa família e para a caminhada desta criança?</p>`,
+        `<p><strong>Como esta Palavra me convida a contemplar?</strong> Ao lembrar que Cristo deseja habitar pela fé em nossos corações, como percebo sua presença na vida da minha família?</p>`,
+        `<p><strong>Que compromisso concreto assumo?</strong> Que gesto simples de carinho, oração ou presença posso cultivar com meu filho ou afilhado?</p>`
       ]
     };
 
@@ -172,7 +174,7 @@
       const panel = document.getElementById(`lectio-panel-` + encounterNum);
       const list = LECTIO_DATA[encounterNum];
       if (!panel || !list || !list[stepIdx]) return;
-      panel.innerHTML = `<p>` + list[stepIdx] + `</p>`;
+      panel.innerHTML = list[stepIdx];
 
       if (clickedBtn && clickedBtn.parentElement) {
         const tabs = clickedBtn.parentElement.querySelectorAll(`.lectio-tab`);
@@ -325,7 +327,7 @@
           window.requestAnimationFrame(revealPassedItems);
         });
 
-        const sections = [`paroquia`, `atendimento`, `celebracao`, `preparacao`, `simbolos`, `pastoral`];
+        const sections = [`paroquia`, `atendimento`, `celebracao`, `preparacao`, `formacao`, `simbolos`, `pastoral`];
         const navObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {

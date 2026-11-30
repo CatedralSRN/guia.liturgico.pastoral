@@ -2,12 +2,14 @@
 
 [Guia Litúrgico e pastoral](https://catedralsrn.github.io/guia.liturgico.pastoral/)
 
-Página responsiva com roteiro litúrgico, encontros de preparação, símbolos batismais, requisitos pastorais e informações da paróquia.
+	
+
+Site responsivo com páginas complementares: preparação para pais e padrinhos e formação dos agentes da Pastoral do Batismo, além do roteiro do dia da celebração.
 
 ## Estrutura
 
-- `index.html`: página inicial, a ser atualizada com novos textos mantendo a estrutura.
-- `formacao/index.html`: cópia atual da página de preparação pastoral, disponível em `/formacao`.
+- `index.html`: preparação para pais e padrinhos, informações paroquiais, encontros e símbolos.
+- `formacao/index.html`: formação dos agentes da Pastoral do Batismo, com roteiros para conduzir os encontros com as famílias; disponível em `/formacao`.
 - `celebracao.html`: roteiro passo a passo do dia da celebração.
 - `css/styles.css`: temas, tipografia, espaçamento e layouts responsivos.
 - `js/main.js`: personalização, navegação, checklist, símbolos e estados da interface.
@@ -18,9 +20,9 @@ O projeto não depende de processo de compilação. A página pode ser aberta di
 
 ## Layout
 
-Os estilos partem de uma base para celular. Os layouts em duas colunas e os recursos mais amplos são ativados a partir de `820px`; cabeçalhos, áreas seguras do aparelho e navegação se adaptam a celulares, tablets e computadores.
+Os estilos partem de uma base para celular. Os layouts em duas colunas e os recursos mais amplos são ativados a partir de `820px`; cabeçalhos, áreas seguras do aparelho e navegação se adaptam a celulares, tablets e computadores nas páginas de preparação, formação e celebração.
 
-A página oferece:
+As páginas oferecem:
 
 - navegação fixa na parte inferior em telas menores;
 - navegação superior em telas maiores;
