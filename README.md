@@ -22,14 +22,15 @@ A página oferece:
 - navegação fixa na parte inferior em telas menores;
 - navegação superior em telas maiores;
 - checklist interativo durante a sessão;
-- seleção do formato do Batismo na página da celebração, com texto singular/plural e notas próprias para a Missa;
+- orientações pastorais em acordeões nativos, linha do tempo e encaminhamento para o atendimento paroquial;
+- quatro roteiros prontos na página da celebração (uma ou várias crianças, fora ou dentro da Missa);
 - personalização dos dados desativada para preservar o uso como landing page.
 
 ## Manutenção do roteiro da celebração
 
-Em `celebracao.html`, os painéis `data-format-panel` explicam cada formato. O conteúdo do rito usa pares `data-wording="multiple"` e `data-wording="single"`; mantenha cada par completo ao editar uma oração ou rubrica. Trechos `data-rite-only` distinguem a celebração fora da Missa da celebração integrada à Missa.
+Em `index.html`, a seção `#pastoral` mantém as orientações canônicas separadas dos percursos e prazos locais; confirme estes últimos com a secretaria paroquial antes de atualizá-los. Em `celebracao.html`, os painéis `data-format-panel` identificam cada roteiro pronto. O conteúdo do rito usa pares `data-wording="multiple"` e `data-wording="single"`; mantenha cada par completo ao editar uma oração ou rubrica. Trechos `data-rite-only` distinguem a celebração fora da Missa da celebração integrada à Missa.
 
-Em `js/main.js`, `setRiteFormat`, `setMassWording` e `updateRiteWording` controlam a seleção e os textos exibidos. O rito na Missa também permite escolher se o texto se refere a uma ou várias crianças. O material é um roteiro de apoio e deve ser conferido com o Ritual aprovado e a equipe celebrativa.
+Em `js/main.js`, `setRiteFormat` e `updateRiteWording` controlam a seleção e os textos exibidos. O material é um roteiro de apoio e deve ser conferido com o Ritual aprovado e a equipe celebrativa.
 
 ## Imagens
 

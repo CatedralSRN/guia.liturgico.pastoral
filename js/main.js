@@ -63,12 +63,34 @@
       }
     };
 
+    const RITE_FORMATS = {
+      multiple: {
+        label: `Fora da Missa · várias crianças`,
+        wording: `multiple`,
+        mass: false
+      },
+      single: {
+        label: `Fora da Missa · uma criança`,
+        wording: `single`,
+        mass: false
+      },
+      'mass-multiple': {
+        label: `Na Missa · várias crianças`,
+        wording: `multiple`,
+        mass: true
+      },
+      'mass-single': {
+        label: `Na Missa · uma criança`,
+        wording: `single`,
+        mass: true
+      }
+    };
+
     // Store current interface choices; values reset on reload until persistence is implemented.
     let appState = {
       riteIndex: 0,
       riteView: `full`,
       riteFormat: `multiple`,
-      riteMassWording: `multiple`,
       activeSymbol: `agua`,
       checklist: { c1: false, c2: false, c3: false, c4: false, c5: false, c6: false }
     };
@@ -102,11 +124,6 @@
       persistState();
     }
 
-    // Move the rite focus one step forward or backward.
-    function stepRite(delta) {
-      focusRiteMoment(appState.riteIndex + delta, false);
-    }
-
     // Switch between the complete ritual text and the response-focused reading view.
     function setRiteView(mode) {
       appState.riteView = mode === `responses` ? `responses` : `full`;
@@ -119,9 +136,12 @@
       persistState();
     }
 
-    // Select a celebration format and reveal only its matching guide and rite wording.
+    // Select one complete rite variant and reveal only its matching guidance.
     function setRiteFormat(mode) {
-      appState.riteFormat = mode === `single` || mode === `mass` ? mode : `multiple`;
+      appState.riteFormat = Object.prototype.hasOwnProperty.call(RITE_FORMATS, mode)
+        ? mode
+        : `multiple`;
+      const selectedFormat = RITE_FORMATS[appState.riteFormat];
       const moments = document.getElementById(`rite-moments`);
       if (moments) moments.setAttribute(`data-format`, appState.riteFormat);
 
@@ -133,40 +153,17 @@
       document.querySelectorAll(`[data-format-panel]`).forEach(function (panel) {
         panel.hidden = panel.dataset.formatPanel !== appState.riteFormat;
       });
-      document.querySelectorAll(`[data-mass-wording]`).forEach(function (button) {
-        const isCurrent = button.dataset.massWording === appState.riteMassWording;
-        button.classList.toggle(`is-current`, isCurrent);
-        button.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
-      });
       updateRiteWording();
       updateRiteFormatStatus();
       document.querySelectorAll(`[data-rite-only]`).forEach(function (item) {
-        item.hidden = item.dataset.riteOnly === `mass`
-          ? appState.riteFormat !== `mass`
-          : appState.riteFormat === `mass`;
+        item.hidden = (item.dataset.riteOnly === `mass`) !== selectedFormat.mass;
       });
       persistState();
     }
 
-    // Choose singular or plural wording when the baptism is celebrated during Mass.
-    function setMassWording(mode) {
-      appState.riteMassWording = mode === `single` ? `single` : `multiple`;
-      updateRiteWording();
-      updateRiteFormatStatus();
-      document.querySelectorAll(`[data-mass-wording]`).forEach(function (button) {
-        const isCurrent = button.dataset.massWording === appState.riteMassWording;
-        button.classList.toggle(`is-current`, isCurrent);
-        button.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
-      });
-      persistState();
-    }
-
-    // Apply the selected singular/plural text variants throughout the rite.
+    // Apply the selected singular/plural wording throughout the rite.
     function updateRiteWording() {
-      const wording = appState.riteFormat === `single` ||
-        (appState.riteFormat === `mass` && appState.riteMassWording === `single`)
-        ? `single`
-        : `multiple`;
+      const wording = RITE_FORMATS[appState.riteFormat].wording;
       document.querySelectorAll(`[data-wording]`).forEach(function (item) {
         item.hidden = item.dataset.wording !== wording;
       });
@@ -175,15 +172,15 @@
     // Announce the active format so the user can see which rite is currently displayed.
     function updateRiteFormatStatus() {
       const status = document.getElementById(`rite-format-status`);
-      if (!status) return;
-
-      if (appState.riteFormat === `mass`) {
-        const quantity = appState.riteMassWording === `single` ? `uma criança` : `várias crianças`;
-        status.textContent = `Versão ativa: Batismo na Missa — ` + quantity + `.`;
-      } else if (appState.riteFormat === `single`) {
-        status.textContent = `Versão ativa: Batismo de uma criança.`;
-      } else {
-        status.textContent = `Versão ativa: Batismo de várias crianças.`;
+      const printTitle = document.getElementById(`rite-print-title`);
+      const printSubtitle = document.getElementById(`rite-print-subtitle`);
+      const selectedFormat = RITE_FORMATS[appState.riteFormat];
+      if (status) status.textContent = `Roteiro selecionado: ` + selectedFormat.label + `.`;
+      if (printTitle) printTitle.textContent = `Batismo das Crianças · ` + selectedFormat.label;
+      if (printSubtitle) {
+        printSubtitle.textContent = selectedFormat.mass
+          ? `Rito batismal; as demais partes da Missa seguem o Missal. Confirme a ordem com a equipe celebrativa.`
+          : `Roteiro completo de apoio pastoral. Confirme as fórmulas e a ordem com a equipe celebrativa.`;
       }
     }
 
@@ -345,7 +342,7 @@
           window.requestAnimationFrame(revealPassedItems);
         });
 
-        const sections = [`paroquia`, `atendimento`, `celebracao`, `preparacao`, `simbolos`];
+        const sections = [`paroquia`, `atendimento`, `celebracao`, `preparacao`, `simbolos`, `pastoral`];
         const navObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {

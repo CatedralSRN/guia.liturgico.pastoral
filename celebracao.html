@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261130-responsive-polish">
+  <link rel="stylesheet" href="css/styles.css?v=20261130-pastoral-v2">
 </head>
 <body>
   <a class="skip-link" href="#celebracao">Ir para o Roteiro da Celebração</a>
@@ -80,45 +80,54 @@
         </p>
       </div>
 
-      <!-- Edit each guide panel with its matching format button; the rite text variants use data-wording below. -->
       <div class="rite-format-picker" role="group" aria-label="Forma da celebração">
-        <span class="section-eyebrow">Como será celebrado o Batismo?</span>
+        <div>
+          <span class="section-eyebrow">Escolha o roteiro pronto para sua celebração</span>
+          <p class="rite-picker-intro">O texto abaixo será ajustado automaticamente para a forma e o número de crianças.</p>
+        </div>
         <div class="rite-format-options">
           <button type="button" class="rite-format-btn is-current" data-rite-format="multiple" aria-controls="format-guide-multiple" aria-pressed="true" onclick="setRiteFormat('multiple')">
-            Batismo de várias crianças
+            <span class="rite-format-context">Fora da Missa</span>
+            <strong>Várias crianças</strong>
           </button>
           <button type="button" class="rite-format-btn" data-rite-format="single" aria-controls="format-guide-single" aria-pressed="false" onclick="setRiteFormat('single')">
-            Batismo de uma criança
+            <span class="rite-format-context">Fora da Missa</span>
+            <strong>Uma criança</strong>
           </button>
-          <button type="button" class="rite-format-btn" data-rite-format="mass" aria-controls="format-guide-mass" aria-pressed="false" onclick="setRiteFormat('mass')">
-            Batismo na Missa
+          <button type="button" class="rite-format-btn" data-rite-format="mass-multiple" aria-controls="format-guide-mass-multiple" aria-pressed="false" onclick="setRiteFormat('mass-multiple')">
+            <span class="rite-format-context">Na Missa</span>
+            <strong>Várias crianças</strong>
+          </button>
+          <button type="button" class="rite-format-btn" data-rite-format="mass-single" aria-controls="format-guide-mass-single" aria-pressed="false" onclick="setRiteFormat('mass-single')">
+            <span class="rite-format-context">Na Missa</span>
+            <strong>Uma criança</strong>
           </button>
         </div>
-        <p class="rite-format-status" id="rite-format-status" role="status">Versão ativa: Batismo de várias crianças.</p>
+        <p class="rite-format-status" id="rite-format-status" role="status">Roteiro selecionado: Fora da Missa · várias crianças.</p>
         <div class="rite-format-guide" id="rite-format-guide" aria-live="polite">
           <section class="rite-format-panel" id="format-guide-multiple" data-format-panel="multiple">
-            <h3>Batismo de várias crianças</h3>
-            <p>Este é o roteiro comunitário: as respostas e orações são feitas em conjunto, e cada criança é chamada pelo nome nos momentos próprios. A água é abençoada uma vez para a celebração, e o ministro batiza cada criança individualmente.</p>
+            <h3>Roteiro completo · Fora da Missa</h3>
+            <p>Texto preparado para o Batismo de várias crianças, com as respostas e referências no plural.</p>
           </section>
           <section class="rite-format-panel" id="format-guide-single" data-format-panel="single" hidden>
-            <h3>Batismo de uma criança</h3>
-            <p>A sequência dos ritos é a mesma. O roteiro ajusta referências genéricas à criança para o singular; pais, padrinhos e assembleia continuam respondendo juntos. Confira a redação oficial das fórmulas no Ritual usado pela paróquia.</p>
+            <h3>Roteiro completo · Fora da Missa</h3>
+            <p>Texto preparado para o Batismo de uma criança, com as referências no singular.</p>
           </section>
-          <section class="rite-format-panel" id="format-guide-mass" data-format-panel="mass" hidden>
-            <h3>Batismo durante a Missa</h3>
-            <div class="rite-mass-count" role="group" aria-label="Número de crianças na Missa">
-              <span class="section-eyebrow">Ajustar as referências do roteiro:</span>
-              <button type="button" class="rite-count-btn is-current" data-mass-wording="multiple" aria-pressed="true" onclick="setMassWording('multiple')">Várias crianças</button>
-              <button type="button" class="rite-count-btn" data-mass-wording="single" aria-pressed="false" onclick="setMassWording('single')">Uma criança</button>
-            </div>
-            <ol>
-              <li><strong>Antes da Missa:</strong> acolhida da família e assinalação da criança, conforme o rito e a orientação do celebrante.</li>
-              <li><strong>Liturgia da Palavra:</strong> a Missa segue com leituras e homilia; o rito batismal é integrado à celebração, normalmente após a homilia.</li>
-              <li><strong>Rito do Batismo:</strong> seguem-se os ritos próprios, incluindo preces, profissão de fé, água, Batismo e sinais explicativos, conforme o Ritual.</li>
-              <li><strong>Continuação da Missa:</strong> a celebração prossegue com a oração dos fiéis e a liturgia eucarística; bênçãos e despedida seguem a orientação litúrgica local.</li>
-            </ol>
-            <p class="rite-format-caution">O número de crianças não altera essa integração: pode haver uma ou várias. A ordem exata, inclusive a profissão de fé e o momento das bênçãos, deve ser confirmada com o sacerdote ou diácono e no Ritual usado pela diocese.</p>
+          <section class="rite-format-panel" id="format-guide-mass-multiple" data-format-panel="mass-multiple" hidden>
+            <h3>Roteiro completo · Batismo na Missa</h3>
+            <p>Texto integral do rito batismal preparado para várias crianças e integrado à Missa. As demais partes da Missa seguem o Missal da celebração.</p>
           </section>
+          <section class="rite-format-panel" id="format-guide-mass-single" data-format-panel="mass-single" hidden>
+            <h3>Roteiro completo · Batismo na Missa</h3>
+            <p>Texto integral do rito batismal preparado para uma criança e integrado à Missa. As demais partes da Missa seguem o Missal da celebração.</p>
+          </section>
+          <ol class="rite-mass-flow" data-rite-only="mass" hidden aria-label="Integração do Batismo à Missa">
+            <li><strong>Antes da Missa:</strong> acolhida da família e assinalação da criança, conforme o Ritual e a orientação do celebrante.</li>
+            <li><strong>Liturgia da Palavra:</strong> a Missa segue com as leituras e a homilia; o celebrante indica a retomada do rito batismal conforme o Ritual.</li>
+            <li><strong>Rito do Batismo:</strong> acompanhe abaixo os momentos próprios, com as respostas já ajustadas ao número de crianças escolhido.</li>
+            <li><strong>Continuação da Missa:</strong> a celebração prossegue no ponto previsto, sem repetir o Pai-Nosso fora de seu lugar próprio.</li>
+          </ol>
+          <p class="rite-format-caution" data-rite-only="mass" hidden>O roteiro contém o rito batismal, não as partes próprias da Missa. Confirme com o sacerdote ou diácono a ordem prevista no Ritual aprovado pela diocese.</p>
         </div>
       </div>
 
@@ -156,15 +165,15 @@
             <button type="button" class="seg-btn" id="btn-view-full" aria-pressed="true" onclick="setRiteView('full')">Rito completo</button>
             <button type="button" class="seg-btn" id="btn-view-responses" aria-pressed="false" onclick="setRiteView('responses')">Foco nas respostas</button>
           </div>
-          <div class="nav-controls">
-            <button type="button" class="btn-secondary" onclick="stepRite(-1)">Anterior</button>
-            <button type="button" class="btn-primary" onclick="stepRite(1)">Próximo momento</button>
-          </div>
         </div>
       </div>
 
-      <!-- Keep multiple/single text pairs together so the selected format updates the full roteiro consistently. -->
       <div class="rite-moments" id="rite-moments" data-view="full">
+        <header class="print-document-heading">
+          <p>Diocese de São Raimundo Nonato · Catedral de São Raimundo Nonato</p>
+          <h1 id="rite-print-title">Batismo das Crianças · Fora da Missa · Várias crianças</h1>
+          <span id="rite-print-subtitle">Roteiro completo de apoio pastoral. Confirme as fórmulas e a ordem com a equipe celebrativa.</span>
+        </header>
 
         <!-- MOMENTO 1 -->
         <article class="rite-moment is-focused" id="rito-1" data-rite-index="0">
@@ -518,6 +527,6 @@
   </nav>
 
   <api-shim></api-shim>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261130-pastoral-v2" defer></script>
 </body>
 </html>

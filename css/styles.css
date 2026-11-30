@@ -368,11 +368,6 @@
       border-bottom-color: var(--outline);
     }
 
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
     .mode-btn {
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
@@ -560,7 +555,7 @@
       font-weight: 500;
     }
 
-    /* Celebration format selector, visible active state, and Mass child-count toggle. */
+    /* Celebration format selector. */
     .rite-format-picker {
       display: grid;
       gap: var(--space-md);
@@ -573,24 +568,45 @@
     }
     .rite-format-options {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-sm);
     }
     .rite-format-btn {
-      min-height: 48px;
+      min-height: 72px;
       padding: var(--space-sm) var(--space-md);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
       background-color: var(--background);
       color: var(--on-surface-variant);
+      display: grid;
+      align-content: center;
+      gap: 3px;
+      text-align: left;
       font: 600 0.9rem var(--font-label);
       cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .rite-format-context {
+      color: var(--tertiary);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .rite-format-btn strong {
+      color: var(--on-surface);
+      font-size: 0.92rem;
     }
     .rite-format-btn.is-current {
       border-color: var(--primary);
       background-color: var(--primary-container);
       color: var(--on-primary-container);
+    }
+    .rite-format-btn.is-current strong { color: var(--on-primary-container); }
+    .rite-picker-intro {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
     }
     .rite-format-status {
       margin: 0;
@@ -616,46 +632,20 @@
       margin: 0;
       color: var(--on-surface-variant);
     }
-    .rite-format-panel ol {
+    .rite-mass-flow:not([hidden]) {
       display: grid;
       gap: var(--space-sm);
-      margin: var(--space-sm) 0;
-      padding-left: 1.25rem;
-    }
-    .rite-format-panel li {
-      padding-left: var(--space-xs);
+      margin: var(--space-md) 0 0;
+      padding-left: 1.5rem;
       color: var(--on-surface-variant);
     }
-    .rite-format-panel .rite-format-caution {
-      margin-top: var(--space-md);
-      font-size: 0.9rem;
-      font-style: italic;
-    }
-    .rite-mass-count {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-xs);
-      margin-bottom: var(--space-md);
-    }
-    .rite-mass-count .section-eyebrow {
-      width: 100%;
-      margin-bottom: 0;
-    }
-    .rite-count-btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-sm);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      background-color: var(--background);
-      color: var(--on-surface-variant);
-      font: 600 0.85rem var(--font-label);
-      cursor: pointer;
-    }
-    .rite-count-btn.is-current {
-      border-color: var(--primary);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
+    .rite-mass-flow li { padding-left: var(--space-xs); }
+    .rite-mass-flow strong { color: var(--on-surface); }
+    .rite-format-caution {
+      margin: var(--space-md) 0 0;
+      color: var(--tertiary);
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
     /* Live Liturgy Stepper & Controls */
@@ -750,6 +740,7 @@
       display: grid;
       gap: var(--space-xl);
     }
+    .print-document-heading { display: none; }
     .rite-moment {
       background-color: var(--surface-container-low);
       border: var(--hairline);
@@ -1119,11 +1110,249 @@
       display: grid;
       gap: var(--space-xs);
     }
+    .symbol-reference-callout {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      border: var(--hairline);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      background: linear-gradient(115deg, var(--secondary-container), var(--surface-container-low));
+    }
+    .symbol-reference-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+    }
+    .symbol-reference-icon svg { width: 22px; height: 22px; }
+    .symbol-reference-copy .section-eyebrow { margin-bottom: 2px; }
+    .symbol-reference-copy p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .symbol-reference-link {
+      justify-content: center;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .symbol-reference-link svg { width: 16px; height: 16px; }
     .pastoral-callout {
       background-color: var(--secondary-container);
       border-left: 3px solid var(--secondary);
       padding: var(--space-md) var(--space-lg);
       font-size: 0.95rem;
+    }
+    .pastoral-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .pastoral-hero {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      background: linear-gradient(115deg, var(--secondary-container), var(--surface-container-low));
+      box-shadow: var(--card-shadow);
+    }
+    .pastoral-hero-icon,
+    .pastoral-contact-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+    }
+    .pastoral-hero-icon svg,
+    .pastoral-contact-icon svg { width: 23px; height: 23px; }
+    .pastoral-hero h2 {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .pastoral-hero p {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .pastoral-accordions {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pastoral-accordion {
+      overflow: hidden;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      box-shadow: var(--card-shadow);
+    }
+    .pastoral-accordion summary {
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+      list-style: none;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pastoral-accordion summary::-webkit-details-marker { display: none; }
+    .pastoral-accordion summary:focus-visible {
+      outline: 3px solid var(--outline);
+      outline-offset: -3px;
+    }
+    .pastoral-summary-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .pastoral-summary-title svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      color: var(--secondary);
+    }
+    .pastoral-chevron {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      color: var(--tertiary);
+      transition: transform 180ms var(--ease-out);
+    }
+    .pastoral-accordion[open] > summary {
+      border-bottom: var(--hairline);
+      background-color: var(--surface-container);
+    }
+    .pastoral-accordion[open] .pastoral-chevron { transform: rotate(180deg); }
+    .pastoral-accordion summary:active { background-color: var(--surface-container); }
+    .pastoral-accordion-content {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .pastoral-accordion-content p { margin: 0; }
+    .pastoral-accordion-content .clean-list { gap: var(--space-sm); }
+    .pastoral-accordion-content strong { color: var(--on-surface); }
+    .pastoral-inline-note,
+    .pastoral-danger-note {
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--outline);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      font-size: 0.92rem;
+    }
+    .pastoral-danger-note { border-left-color: var(--tertiary); }
+    .pastoral-practical {
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+    }
+    .pastoral-practical h3,
+    .pastoral-contact h3 {
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 400;
+    }
+    .pastoral-steps {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pastoral-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+    }
+    .pastoral-step:last-child { padding-bottom: 0; }
+    .pastoral-step:not(:last-child)::after {
+      position: absolute;
+      top: 38px;
+      bottom: 0;
+      left: 17px;
+      width: 1px;
+      background-color: var(--outline-variant);
+      content: "";
+    }
+    .pastoral-step-number {
+      z-index: 1;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+    .pastoral-step h4 {
+      margin: 0 0 4px;
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .pastoral-step p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .pastoral-contact {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xl) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+      text-align: center;
+    }
+    .pastoral-contact h3 { margin: 0; }
+    .pastoral-contact p {
+      max-width: 58ch;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pastoral-accordion summary:hover { background-color: var(--surface-container); }
     }
 
     .song-band {
@@ -1306,57 +1535,6 @@
       color: var(--secondary);
     }
 
-    /* Canonical & Pastoral Requirements Table + Cards */
-    .requirements-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-      gap: var(--space-lg);
-      margin-bottom: var(--space-2xl);
-    }
-    .req-card {
-      background-color: var(--surface-container-low);
-      border: var(--hairline);
-      border-top: var(--brass-rule);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-    }
-    .req-card h3 {
-      font-family: var(--font-headline);
-      font-weight: 400;
-      font-size: 1.3rem;
-      margin: 0 0 var(--space-md);
-    }
-
-    .canon-table-wrap {
-      overflow-x: auto;
-      background-color: var(--surface-container-low);
-      border: var(--hairline);
-      border-radius: var(--rounded);
-      margin-bottom: var(--space-2xl);
-    }
-    table.canon-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.95rem;
-    }
-    .canon-table thead th {
-      background-color: var(--surface-container);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--on-surface);
-      padding: var(--space-md);
-      border-bottom: var(--brass-rule);
-    }
-    .canon-table tbody td {
-      padding: var(--space-md);
-      border-bottom: var(--hairline);
-      vertical-align: top;
-    }
-    .canon-table tbody tr:last-child td { border-bottom: 0; }
-
     /* Interactive Preparation Checklist */
     .checklist-card {
       background-color: var(--surface-container-low);
@@ -1486,6 +1664,7 @@
         border-top: var(--brass-rule);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
+      .mobile-bottom-nav--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
       .mobile-nav-btn {
         min-height: 58px;
         padding: var(--space-xs);
@@ -1514,9 +1693,21 @@
       .title-band { padding: calc(var(--space-lg) + env(safe-area-inset-top, 0px)) var(--space-md) var(--space-xl); }
       .page-grid { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
       .encounter-card, .symbol-detail-card, .checklist-card { padding: var(--space-lg) var(--space-md); }
+      .pastoral-hero { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-md); }
+      .pastoral-hero-icon { width: 40px; height: 40px; }
+      .pastoral-accordion summary { padding-inline: var(--space-sm); }
+      .pastoral-accordion-content { padding-inline: var(--space-md); }
+      .pastoral-practical, .pastoral-contact { padding: var(--space-lg) var(--space-md); }
       .lectio-tabs { grid-template-columns: 1fr; }
-      .rite-format-options { grid-template-columns: 1fr; }
+      .rite-format-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .rite-format-picker, .rite-format-guide { padding: var(--space-md); }
+      .liturgy-filter-row { align-items: stretch; }
+      .segmented-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      .seg-btn { padding-inline: var(--space-xs); }
       .title-band-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
       .title-band-inner:not(:has(.title-scripture)) .title-copy { grid-column: auto; }
       .crest-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
@@ -1526,6 +1717,8 @@
       .title-scripture { max-width: none; }
       .section-head { padding-left: var(--space-md); }
       .section-block { scroll-margin-top: var(--space-md); }
+      .symbol-reference-callout { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-sm); }
+      .symbol-reference-link { grid-column: 1 / -1; width: 100%; }
     }
 
     /* Scroll reveal (progressive: visible by default if JS off, animates once when enabled) */
@@ -1558,7 +1751,6 @@
     }
 
     .figure-card,
-    .req-card,
     .symbol-detail-card,
     .checklist-card,
     .encounter-card,
@@ -1572,15 +1764,13 @@
 
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       .figure-card,
-      .req-card,
       .symbol-btn,
       .step-pill,
       .rite-format-btn {
         transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
       }
 
-      .figure-card:hover,
-      .req-card:hover {
+      .figure-card:hover {
         transform: translateY(-3px);
         box-shadow: 0 16px 36px rgba(28, 43, 40, 0.1);
       }
@@ -1597,7 +1787,156 @@
       .crest-emblem { width: 38px; height: 38px; }
       .crest-name { font-size: 0.72rem; }
       .mobile-nav-btn { font-size: 0.68rem; }
-      .liturgy-filter-row,
-      .nav-controls { width: 100%; }
-      .nav-controls > * { flex: 1; justify-content: center; }
+      .mobile-bottom-nav--five .mobile-nav-btn { font-size: 0.62rem; }
+      .liturgy-filter-row { width: 100%; }
+    }
+
+    @page {
+      margin: 14mm 15mm 16mm;
+    }
+
+    @media print {
+      html,
+      body {
+        overflow: visible !important;
+        background: #fff !important;
+      }
+
+      body {
+        padding: 0 !important;
+        color: #202a2b;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 10pt;
+        line-height: 1.45;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .skip-link,
+      .title-band,
+      .top-nav,
+      .site-footer,
+      .mobile-bottom-nav,
+      .rite-format-picker,
+      .liturgy-toolbar {
+        display: none !important;
+      }
+
+      .page-grid {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .section-block,
+      .section-block.reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        margin: 0;
+      }
+
+      .section-head { display: none; }
+      .rite-moments { display: block; }
+      .print-document-heading {
+        display: block;
+        margin: 0 0 7mm;
+        padding: 0 0 4mm;
+        border-bottom: 0.4mm solid #b08b4d;
+      }
+      .print-document-heading p {
+        margin: 0 0 2mm;
+        color: #53605e;
+        font-family: Arial, sans-serif;
+        font-size: 8pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .print-document-heading h1 {
+        margin: 0 0 1mm;
+        color: #17384f;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 19pt;
+        font-weight: 400;
+        line-height: 1.15;
+      }
+      .print-document-heading span {
+        color: #53605e;
+        font-family: Arial, sans-serif;
+        font-size: 9pt;
+      }
+
+      .rite-moment,
+      .rite-moment.is-focused {
+        margin: 0 0 6mm;
+        padding: 5mm;
+        transform: none !important;
+        border: 0.3mm solid #dce2da;
+        border-left: 1.2mm solid #234b64;
+        border-radius: 2mm;
+        background: #fff !important;
+        box-shadow: none !important;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+      .rite-moment-header {
+        padding-bottom: 2mm;
+        margin-bottom: 3mm;
+        break-after: avoid-page;
+      }
+      .rite-num,
+      .speaker-tag {
+        font-family: Arial, sans-serif;
+      }
+      .rite-moment h3 {
+        color: #202a2b;
+        font-size: 14pt;
+      }
+      .rubric-note {
+        max-width: none;
+        color: #315d4c !important;
+        font-size: 9pt;
+      }
+      .dialogue-stack { gap: 2mm; }
+      .dialogue-line {
+        max-width: none;
+        padding: 3mm 4mm;
+        border: 0;
+        border-left: 0.7mm solid #dce2da;
+        border-radius: 0;
+        background: #f7f8f6 !important;
+        color: #202a2b !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        orphans: 3;
+        widows: 3;
+      }
+      .dialogue-line.long-oration {
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+      .dialogue-line.is-response {
+        border-left-color: #234b64;
+        background: #e6eef0 !important;
+      }
+      .dialogue-line .speaker-tag,
+      .dialogue-line.is-response .speaker-tag {
+        color: #17384f !important;
+      }
+      .prayer-text { margin-top: 1mm; }
+      .litany-grid { grid-template-columns: 1fr 1fr; }
+      .litany-row {
+        font-size: 9pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .rite-moments[data-view="responses"] .rubric-detail,
+      .rite-moments[data-view="responses"] .long-oration {
+        display: revert !important;
+      }
+
+      [hidden] { display: none !important; }
+
     }
