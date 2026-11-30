@@ -84,6 +84,35 @@
       }
     };
 
+    const PARISH_DATA = {
+      baptismSchedule: `Catedral de São Raimundo Nonato: no último sábado de cada mês, às 9h.`,
+      massSchedule: `Segunda a sexta: às 18h15.`,
+      officeHours: `Segunda a sexta: das 8h às 12h e das 14h às 17h.`,
+      whatsappNumber: `5589981220313`,
+      phoneLabel: `(89) 98122-0313`
+    };
+
+    function applyParishInformation() {
+      const baptismSchedule = document.getElementById(`display-baptism-schedule`);
+      const massSchedule = document.getElementById(`display-mass-schedule`);
+      const officeHours = document.getElementById(`display-office-hours`);
+      const contact = document.getElementById(`display-contact`);
+
+      if (baptismSchedule) baptismSchedule.textContent = PARISH_DATA.baptismSchedule;
+      if (massSchedule) massSchedule.textContent = PARISH_DATA.massSchedule;
+      if (officeHours) officeHours.textContent = PARISH_DATA.officeHours;
+      if (contact) {
+        contact.textContent = `Secretaria Paroquial: `;
+        const link = document.createElement(`a`);
+        link.href = `https://wa.me/` + PARISH_DATA.whatsappNumber;
+        link.target = `_blank`;
+        link.rel = `noopener`;
+        link.textContent = PARISH_DATA.phoneLabel;
+        contact.appendChild(link);
+        contact.appendChild(document.createTextNode(`.`));
+      }
+    }
+
     // Store current interface choices; values reset on reload until persistence is implemented.
     let appState = {
       riteIndex: 0,
@@ -175,11 +204,15 @@
       const list = LECTIO_DATA[encounterNum];
       if (!panel || !list || !list[stepIdx]) return;
       panel.innerHTML = list[stepIdx];
+      panel.setAttribute(`role`, `tabpanel`);
+      panel.setAttribute(`aria-labelledby`, `lectio-tab-` + encounterNum + `-` + stepIdx);
+      panel.tabIndex = 0;
 
       if (clickedBtn && clickedBtn.parentElement) {
         const tabs = clickedBtn.parentElement.querySelectorAll(`.lectio-tab`);
         tabs.forEach(function (t) {
           t.setAttribute(`aria-selected`, t === clickedBtn ? `true` : `false`);
+          t.setAttribute(`tabindex`, t === clickedBtn ? `0` : `-1`);
         });
       }
     }
@@ -296,6 +329,31 @@
       persistState();
     }
 
+    // Allow keyboard navigation between Lectio Divina tabs using arrow keys.
+    function setupLectioTabKeyboard() {
+      document.querySelectorAll(`.lectio-tab`).forEach(function (tab) {
+        tab.addEventListener(`keydown`, function (event) {
+          if (![`ArrowLeft`, `ArrowRight`, `Home`, `End`].includes(event.key)) return;
+
+          const tabs = Array.from(tab.parentElement.querySelectorAll(`.lectio-tab`));
+          const currentIndex = tabs.indexOf(tab);
+          let nextIndex = currentIndex;
+
+          if (event.key === `ArrowRight`) nextIndex = (currentIndex + 1) % tabs.length;
+          if (event.key === `ArrowLeft`) nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          if (event.key === `Home`) nextIndex = 0;
+          if (event.key === `End`) nextIndex = tabs.length - 1;
+
+          event.preventDefault();
+          const encounterMatch = tab.id.match(/^lectio-tab-(\d+)-(\d+)$/);
+          if (!encounterMatch) return;
+          const encounterNum = Number(encounterMatch[1]);
+          selectLectio(encounterNum, nextIndex, tabs[nextIndex]);
+          tabs[nextIndex].focus();
+        });
+      });
+    }
+
     // Reveal sections on entry and update the active page navigation while scrolling.
     function setupScrollSpyAndReveals() {
       document.documentElement.classList.add(`js-reveal`);
@@ -350,6 +408,8 @@
 
     // Initialize only the interactive features present on the current page.
     async function initApp() {
+      applyParishInformation();
+      setupLectioTabKeyboard();
       if (document.querySelector(`.rite-moment`)) {
         focusRiteMoment(appState.riteIndex, true);
         setRiteView(appState.riteView);

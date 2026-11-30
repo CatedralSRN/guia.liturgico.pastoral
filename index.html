@@ -170,13 +170,13 @@
   <span class="section-eyebrow">Leitura Orante da Palavra</span>
   <p class="lectio-ref">Mateus 28,16-20 · O envio dos discípulos</p>
   <div class="lectio-tabs" role="tablist" aria-label="Movimentos da Leitura Orante I">
-    <button type="button" class="lectio-tab" role="tab" aria-selected="true" onclick="selectLectio(1, 0, this)">1. Leitura</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 1, this)">2. Meditação</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 2, this)">3. Oração</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 3, this)">4. Contemplação</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 4, this)">5. Compromisso</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-1-0" role="tab" aria-controls="lectio-panel-1" aria-selected="true" tabindex="0" onclick="selectLectio(1, 0, this)">1. Leitura</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-1-1" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 1, this)">2. Meditação</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-1-2" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 2, this)">3. Oração</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-1-3" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 3, this)">4. Contemplação</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-1-4" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 4, this)">5. Compromisso</button>
   </div>
-  <div class="lectio-panel" id="lectio-panel-1">
+  <div class="lectio-panel" id="lectio-panel-1" role="tabpanel" aria-labelledby="lectio-tab-1-0" tabindex="0">
     <p><strong>O que o texto diz?</strong> Leia o texto com calma, prestando atenção nos verbos e nas palavras que mais chamam sua atenção. Que ordem Jesus deixa aos discípulos antes de partir e que promessa Ele faz no final?</p>
   </div>
 </div>
@@ -348,13 +348,13 @@
   <span class="section-eyebrow">Leitura Orante da Palavra</span>
   <p class="lectio-ref">Efésios 3,14-17 · Enraizados e alicerçados no amor</p>
   <div class="lectio-tabs" role="tablist" aria-label="Movimentos da Leitura Orante II">
-    <button type="button" class="lectio-tab" role="tab" aria-selected="true" onclick="selectLectio(2, 0, this)">1. Leitura</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 1, this)">2. Meditação</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 2, this)">3. Oração</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 3, this)">4. Contemplação</button>
-    <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 4, this)">5. Compromisso</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-2-0" role="tab" aria-controls="lectio-panel-2" aria-selected="true" tabindex="0" onclick="selectLectio(2, 0, this)">1. Leitura</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-2-1" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 1, this)">2. Meditação</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-2-2" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 2, this)">3. Oração</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-2-3" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 3, this)">4. Contemplação</button>
+    <button type="button" class="lectio-tab" id="lectio-tab-2-4" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 4, this)">5. Compromisso</button>
   </div>
-  <div class="lectio-panel" id="lectio-panel-2">
+  <div class="lectio-panel" id="lectio-panel-2" role="tabpanel" aria-labelledby="lectio-tab-2-0" tabindex="0">
     <p><strong>O que o texto diz?</strong> Leia o texto com calma e observe as palavras que mais tocam o seu coração. O que São Paulo pede ao Pai em favor das famílias e o que ele deseja que habite em nós?</p>
   </div>
 </div>
@@ -720,67 +720,6 @@
   </ol>
 </div>
 
-      <!--div class="checklist-card">
-        <div class="checklist-top">
-          <div>
-            <span class="section-eyebrow">Para o dia da celebração</span>
-            <h3>Lista de Preparação para Pais e Padrinhos</h3>
-          </div>
-          <span class="progress-readout" id="checklist-progress">0 de 6 concluídos</span>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-fill" id="checklist-fill"></div>
-        </div>
-        <div class="checklist-items" id="checklist-items">
-          <label class="check-row">
-            <input type="checkbox" data-check-id="c1" onchange="toggleChecklistItem(this)">
-            <span class="check-row-text">
-              <strong>Certidão de nascimento e inscrição</strong>
-              <small>Apresentar os documentos solicitados pela secretaria paroquial.</small>
-            </span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" data-check-id="c2" onchange="toggleChecklistItem(this)">
-            <span class="check-row-text">
-              <strong>Orientação sobre os padrinhos</strong>
-              <small>Conferir os requisitos do cân. 874 com a secretaria ou o pároco.</small>
-            </span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" data-check-id="c3" onchange="toggleChecklistItem(this)">
-            <span class="check-row-text">
-              <strong>Dois encontros de preparação</strong>
-              <small>Guardar o comprovante de participação, válido por dois anos conforme a orientação local.</small>
-            </span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" data-check-id="c4" onchange="toggleChecklistItem(this)">
-            <span class="check-row-text">
-              <strong>Veste branca</strong>
-              <small>Roupa ou manto branco, sinal da vida nova em Cristo.</small>
-            </span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" data-check-id="c5" onchange="toggleChecklistItem(this)">
-            <span class="check-row-text">
-              <strong>Vela batismal</strong>
-              <small>Conduzida pelos padrinhos durante os ritos explicativos.</small>
-            </span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" data-check-id="c6" onchange="toggleChecklistItem(this)">
-            <span class="check-row-text">
-              <strong>Gesto devocional local, se previsto</strong>
-              <small>Confirme com a equipe se haverá oferta de flor a Nossa Senhora.</small>
-            </span>
-          </label>
-        </div>
-        <div class="form-actions">
-          <button type="button" class="btn-secondary" onclick="resetChecklist(this)">Desmarcar lista</button>
-          <span class="status-note" id="checklist-status" aria-live="polite"></span>
-        </div>
-      </div-->
-
       <div class="pastoral-contact">
         <span class="pastoral-contact-icon" aria-hidden="true"><i data-lucide="phone"></i></span>
         <h3>Precisa conversar sobre uma situação particular?</h3>
@@ -810,9 +749,6 @@
     <strong>DIOCESE DE SÃO RAIMUNDO NONATO.</strong> <em>Curso do Batismo</em>: subsídio pastoral. São Raimundo Nonato.
   </li>
 </ul>
-<!--p class="pastoral-inline-note">
-  Antes de divulgar ou imprimir o material, confirme com a secretaria paroquial ou com o pároco os procedimentos locais e o calendário vigente (na diocese, as celebrações ocorrem no último sábado do mês, às 9h).
-</p-->
   </footer>
 
   <!-- BARRA FIXADA NO RODAPÉ MOBILE -->

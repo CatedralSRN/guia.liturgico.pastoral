@@ -14,7 +14,7 @@
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
     <link rel="stylesheet" href="../css/styles.css?v=rite-scripts-v1">
 </head>
-<body>
+<body data-guide="formacao">
   <a class="skip-link" href="#formacao">Ir para o roteiro de formação</a>
 
   <!-- 1. CABEÇALHO E IDENTIDADE DIOCESANA/PAROQUIAL (position: static) -->
@@ -150,11 +150,11 @@
         <article class="encounter-card" id="encontro-1">
           <div class="encounter-header">
             <div>
-              <span class="section-eyebrow">Primeiro Encontro</span>
+              <span class="section-eyebrow">Encontro I com as famílias</span>
               <h3>O Batismo: dom de Deus e início da vida cristã</h3>
-              <p>Conhecer o ensinamento da Igreja sobre o Batismo e reconhecer a responsabilidade cotidiana de viver a fé recebida.</p>
+              <p>Preparar a equipe para apresentar o sentido do Batismo e ajudar pais e padrinhos a reconhecer sua responsabilidade de educar a criança na fé.</p>
             </div>
-            <div class="encounter-badge" aria-hidden="true">LEITURA ORANTE</div>
+            <div class="encounter-badge" aria-hidden="true">01</div>
           </div>
 
           <div class="agenda-grid">
@@ -197,14 +197,14 @@
               <span class="section-eyebrow">Leitura Orante da Palavra</span>
               <p class="lectio-ref">Mateus 28,16-20 · O envio dos discípulos</p>
               <div class="lectio-tabs" role="tablist" aria-label="Movimentos da Leitura Orante I">
-                <button type="button" class="lectio-tab" role="tab" aria-selected="true" onclick="selectLectio(1, 0, this)">1. Leitura</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 1, this)">2. Meditação</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 2, this)">3. Oração</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 3, this)">4. Contemplação</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 4, this)">5. Compromisso</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-1-0" role="tab" aria-controls="lectio-panel-1" aria-selected="true" tabindex="0" onclick="selectLectio(1, 0, this)">1. Leitura</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-1-1" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 1, this)">2. Meditação</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-1-2" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 2, this)">3. Oração</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-1-3" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 3, this)">4. Contemplação</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-1-4" role="tab" aria-controls="lectio-panel-1" aria-selected="false" tabindex="-1" onclick="selectLectio(1, 4, this)">5. Compromisso</button>
               </div>
-              <div class="lectio-panel" id="lectio-panel-1">
-                <p><strong>O que o texto diz?</strong> Leia o texto com calma, prestando atenção nos verbos e nas palavras que mais chamam sua atenção. Que ordem Jesus deixa aos discípulos antes de partir e que promessa Ele faz no final?</p>
+              <div class="lectio-panel" id="lectio-panel-1" role="tabpanel" aria-labelledby="lectio-tab-1-0" tabindex="0">
+                <p><strong>O que o texto diz?</strong> Jesus ressuscitado envia os onze discípulos com toda autoridade no céu e na terra: fazer discípulos entre todas as nações, batizá-los em nome do Pai, do Filho e do Espírito Santo e ensinar tudo o que ordenou, prometendo estar conosco todos os dias.</p>
               </div>
             </div>
           </div>
@@ -276,6 +276,16 @@
               </div>
             </div>
 
+            <div class="song-band">
+              <div class="song-band-icon" aria-hidden="true">
+                <i data-lucide="music" aria-hidden="true"></i>
+              </div>
+              <div>
+                <strong>Momento de Canto</strong>
+                <div>Convidar o grupo a ficar de pé para entoar um canto sobre o Batismo, a água viva ou a vida nova em Cristo antes da reflexão final.</div>
+              </div>
+            </div>
+
             <div class="lesson-item">
               <button type="button" class="lesson-trigger" aria-expanded="false" aria-controls="e1-l3" onclick="toggleLesson(this)">
                 <span class="lesson-trigger-meta">
@@ -308,16 +318,6 @@
             </div>
           </div>
 
-          <div class="song-band">
-            <div class="song-band-icon" aria-hidden="true">
-              <i data-lucide="music" aria-hidden="true"></i>
-            </div>
-            <div>
-              <strong>Momento de Canto</strong>
-              <div>Convidar o grupo a ficar de pé para entoar um canto sobre o Batismo, a água viva ou a vida nova em Cristo antes da reflexão final.</div>
-            </div>
-          </div>
-
           <div class="pastoral-callout" style="margin-top: var(--space-lg);">
             <strong>Encerramento do I Encontro:</strong> Convidar o grupo a partilhar preces espontâneas a partir do que foi refletido, rezar juntos o Pai-Nosso e agradecer a presença de todos.
           </div>
@@ -327,11 +327,11 @@
         <article class="encounter-card" id="encontro-2">
           <div class="encounter-header">
             <div>
-              <span class="section-eyebrow">Segundo Encontro</span>
+              <span class="section-eyebrow">Encontro II com as famílias</span>
               <h3>Padrinhos, sinais da graça e vida sacramental</h3>
-              <p>Compreender a missão dos padrinhos, aprofundar os símbolos do rito e situar o Batismo junto aos demais sacramentos e à família.</p>
+              <p>Orientar a equipe a conversar sobre a missão dos padrinhos, os símbolos do rito e a vida sacramental das famílias com acolhida e fidelidade à Igreja.</p>
             </div>
-            <div class="encounter-badge" aria-hidden="true">LEITURA ORANTE</div>
+            <div class="encounter-badge" aria-hidden="true">02</div>
           </div>
 
           <div class="agenda-grid">
@@ -367,13 +367,13 @@
               <span class="section-eyebrow">Leitura Orante da Palavra</span>
               <p class="lectio-ref">Efésios 3,14-17 · Enraizados e alicerçados no amor</p>
               <div class="lectio-tabs" role="tablist" aria-label="Movimentos da Leitura Orante II">
-                <button type="button" class="lectio-tab" role="tab" aria-selected="true" onclick="selectLectio(2, 0, this)">1. Leitura</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 1, this)">2. Meditação</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 2, this)">3. Oração</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 3, this)">4. Contemplação</button>
-                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 4, this)">5. Compromisso</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-2-0" role="tab" aria-controls="lectio-panel-2" aria-selected="true" tabindex="0" onclick="selectLectio(2, 0, this)">1. Leitura</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-2-1" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 1, this)">2. Meditação</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-2-2" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 2, this)">3. Oração</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-2-3" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 3, this)">4. Contemplação</button>
+                <button type="button" class="lectio-tab" id="lectio-tab-2-4" role="tab" aria-controls="lectio-panel-2" aria-selected="false" tabindex="-1" onclick="selectLectio(2, 4, this)">5. Compromisso</button>
               </div>
-              <div class="lectio-panel" id="lectio-panel-2">
+              <div class="lectio-panel" id="lectio-panel-2" role="tabpanel" aria-labelledby="lectio-tab-2-0" tabindex="0">
                 <p><strong>O que o texto diz?</strong> São Paulo dobra os joelhos diante do Pai, de quem toda família no céu e na terra recebe o nome, pedindo que Ele nos fortaleça interiormente pelo Espírito e que Cristo habite pela fé em nossos corações, enraizados e alicerçados no amor.</p>
               </div>
             </div>
@@ -477,7 +477,7 @@
                   <span class="lesson-num">Tema 6</span>
                   <span>
                     <strong>Os Sacramentos, o Matrimônio e a santificação da família</strong>
-                    <small>A graça que sustenta a caminhada e o chamado a viver na verdade</small>
+                    <small>A vida cristã sustentada pela graça e a acolhida pastoral às famílias</small>
                   </span>
                 </span>
                 <i data-lucide="chevron-down" class="lesson-chevron" aria-hidden="true"></i>
@@ -502,16 +502,16 @@
                     </div>
                   </div>
                   <p>
-                    O Batismo abre para nós o caminho da salvação, mas não é uma garantia automática nem um ponto de chegada pronto: continuamos frágeis, precisando da graça de Deus e de uma fé que amadurece na vida real, inclusive nas provas e nas escolhas do dia a dia. Quando uma família vive junto sem impedimento para o Matrimônio, o convite não é de cobrança ou aperto, mas de olhar com carinho para o que os sacramentos podem somar à história do casal, do lar e da educação da criança na amizade com Cristo.
+                    Pelo sacramento do Matrimônio, a união entre homem e mulher é elevada por Cristo à dignidade de sinal do seu amor pela Igreja, tornando o lar um lugar de cuidado mútuo, perdão e transmissão da fé. Os pais recebem a missão de abençoar seus filhos e educá-los na amizade com Cristo.
                   </p>
                   <div class="pastoral-callout">
-                    <strong>Caminhar na verdade, sem pressão e sem engano:</strong> A criança não deixa de receber o Batismo por causa da situação dos pais — isso não deve virar pressão para apressar um casamento sem liberdade. Ao mesmo tempo, para quem assume o papel de padrinho ou madrinha, a Igreja pede coerência de vida sacramental; por isso, esconder a realidade ou inventar histórias só pesa sobre quem participa e empobrece o sentido do sacramento. Falar a verdade com simplicidade abre espaço para um acompanhamento honesto e acolhedor no tempo certo.
+                    <strong>Orientação pastoral e canônica (Cân. 868):</strong> Todos os pais podem pedir o Batismo de seus filhos, independentemente de sua situação matrimonial. As crianças não devem ser privadas da graça batismal por causa da condição dos pais, e o Batismo jamais deve ser usado como pressão para um casamento sem liberdade. Aos casais sem impedimento, propõe-se com carinho um acompanhamento pastoral sereno para que amadureçam o desejo do Matrimônio no tempo oportuno.
                   </div>
                   <div class="dialogue-prompts">
                     <span class="dialogue-prompts-title">Para conversar em grupo</span>
                     <ul>
-                      <li>Como os sacramentos nos ajudam a sustentar a fé quando percebemos as nossas fragilidades?</li>
-                      <li>O que pode nos ajudar a viver com mais verdade e simplicidade na família e no compromisso com a criança?</li>
+                      <li>Como os sacramentos acompanham as diferentes etapas da nossa vida?</li>
+                      <li>Que atitudes ajudam a família a ser uma pequena comunidade de oração e perdão?</li>
                     </ul>
                   </div>
                 </div>
@@ -686,7 +686,7 @@
         </ol>
       </div>
 
-      <!--div class="checklist-card">
+      <div class="checklist-card">
         <div class="checklist-top">
           <div>
             <span class="section-eyebrow">Apoio ao acompanhamento</span>
@@ -745,7 +745,7 @@
           <button type="button" class="btn-secondary" onclick="resetChecklist(this)">Desmarcar lista</button>
           <span class="status-note" id="checklist-status" aria-live="polite"></span>
         </div>
-      </div-->
+      </div>
 
       <div class="pastoral-contact">
         <span class="pastoral-contact-icon" aria-hidden="true"><i data-lucide="phone"></i></span>
