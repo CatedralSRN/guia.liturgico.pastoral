@@ -1,5 +1,5 @@
     /*
-     * Shared interactions for index.html, formacao/index.html, and celebracao.html.
+     * Shared interactions for index.html, formacao/index.html, and the celebration reference.
      * Each feature checks for its own page elements so both pages can use this file.
      */
 
@@ -180,7 +180,7 @@
       document.querySelectorAll(`[data-format-panel]`).forEach(function (panel) {
         panel.hidden = panel.dataset.formatPanel !== appState.riteFormat;
       });
-      // Each format is a complete, independently editable script in celebracao.html.
+      // Each format is a complete, independently editable script in the celebration reference.
       document.querySelectorAll(`[data-rite-script]`).forEach(function (script) {
         script.hidden = script.dataset.riteScript !== appState.riteFormat;
       });

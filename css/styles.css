@@ -449,6 +449,71 @@
       color: var(--on-surface-variant);
     }
 
+    .construction-main {
+      min-height: 54vh;
+      align-content: center;
+    }
+    .construction-card {
+      width: min(100%, 760px);
+      justify-self: center;
+      padding: clamp(var(--space-lg), 5vw, var(--space-2xl));
+      text-align: center;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .construction-art {
+      display: grid;
+      place-items: center;
+      width: clamp(112px, 22vw, 144px);
+      aspect-ratio: 1;
+      margin: 0 auto var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      border-radius: 50%;
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+    .construction-art svg {
+      width: 72%;
+      height: 72%;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 4;
+    }
+    .construction-drop { fill: rgba(35, 75, 100, 0.08); }
+    .construction-cross { stroke: var(--tertiary); stroke-width: 5; }
+    .construction-ripple { stroke: var(--secondary); stroke-width: 3; }
+    .construction-card h2 {
+      max-width: 24ch;
+      margin: 0 auto var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .construction-copy {
+      max-width: 58ch;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+    }
+    .construction-back {
+      justify-content: center;
+      margin-top: var(--space-lg);
+    }
+    .construction-other-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      font-size: 0.9rem;
+    }
+
     /* Parish Schedule & Contact Cards */
     .card-grid {
       display: grid;

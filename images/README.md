@@ -22,4 +22,4 @@ Exporte com canal alfa e, idealmente, 512 px no lado maior (512 × 606 px para o
 - Inclua `alt` em todas as imagens informativas.
 - Forneça uma alternativa textual para imagens decorativas em `aria-hidden="true"`.
 - Evite imagens com texto incorporado, pois dificultam leitura e tradução.
-- Ao trocar os JPGs pelas versões PNG, atualize também o `src` nos cabeçalhos de `index.html` e `celebracao.html`.
+- Ao trocar os JPGs pelas versões PNG, atualize também o `src` nos cabeçalhos de `index.html`, `formacao/index.html`, `celebracao/index.html` e `celebracao/roteiro-em-revisao.html`.

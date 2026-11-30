@@ -10,7 +10,9 @@ Site responsivo com páginas complementares: preparação para pais e padrinhos 
 
 - `index.html`: preparação para pais e padrinhos, informações paroquiais, encontros e símbolos.
 - `formacao/index.html`: formação dos agentes da Pastoral do Batismo, com roteiros para conduzir os encontros com as famílias; disponível em `/formacao`.
-- `celebracao.html`: roteiro passo a passo do dia da celebração.
+- `celebracao/index.html`: página temporária de construção da área da celebração; os links de início e formação retornam à página de origem.
+- `celebracao/roteiro-em-revisao.html`: cópia preservada do roteiro anterior, ainda em revisão e não publicada nos menus.
+- `celebracao.html`: endereço legado que encaminha para a página de construção.
 - `css/styles.css`: temas, tipografia, espaçamento e layouts responsivos.
 - `js/main.js`: personalização, navegação, checklist, símbolos e estados da interface.
 - `images/`: imagens da paróquia, da diocese e futuros recursos visuais.
@@ -22,17 +24,17 @@ O projeto não depende de processo de compilação. A página pode ser aberta di
 
 Os estilos partem de uma base para celular. Os layouts em duas colunas e os recursos mais amplos são ativados a partir de `820px`; cabeçalhos, áreas seguras do aparelho e navegação se adaptam a celulares, tablets e computadores nas páginas de preparação, formação e celebração.
 
-As páginas oferecem:
+As páginas de preparação e formação oferecem:
 
 - navegação fixa na parte inferior em telas menores;
 - navegação superior em telas maiores;
 - checklist interativo durante a sessão;
 - orientações pastorais em acordeões nativos, linha do tempo e encaminhamento para o atendimento paroquial;
-- quatro roteiros prontos na página da celebração (uma ou várias crianças, fora ou dentro da Missa).
+- quatro roteiros prontos estão preservados na cópia de referência da celebração (uma ou várias crianças, fora ou dentro da Missa).
 
 ## Manutenção do roteiro da celebração
 
-Em `index.html`, a seção `#pastoral` mantém as orientações canônicas separadas dos percursos e prazos locais; confirme estes últimos com a secretaria paroquial antes de atualizá-los. Em `celebracao.html`, procure os comentários `ROTEIRO 1/4` a `ROTEIRO 4/4`: cada bloco contém um texto completo e independente para a combinação escolhida (uma ou várias crianças, fora ou dentro da Missa). Edite diretamente o roteiro correspondente e preserve os atributos `data-rite-index`, usados pela navegação dos seis momentos.
+Em `index.html`, a seção `#pastoral` mantém as orientações canônicas separadas dos percursos e prazos locais; confirme estes últimos com a secretaria paroquial antes de atualizá-los. O roteiro anterior foi preservado em `celebracao/roteiro-em-revisao.html`; procure os comentários `ROTEIRO 1/4` a `ROTEIRO 4/4` para localizar cada texto completo. Ele permanece como referência, não como roteiro aprovado para uso. Quando a celebração for corrigida e aprovada, publique o conteúdo em `celebracao/index.html`.
 
 Em `js/main.js`, `setRiteFormat` apenas seleciona o bloco HTML e as orientações correspondentes; não compõe nem altera as orações. O material é um roteiro de apoio e deve ser conferido com o Ritual aprovado e a equipe celebrativa.
 
@@ -58,7 +60,7 @@ Prefira `SVG` para logotipos vetoriais e `WebP` ou `JPEG` para fotografias. As i
 
 Esta etapa foi deliberadamente separada de outra mudança no projeto.
 
-O Dia da Celebração está em `celebracao.html` para facilitar o uso durante o rito.
+O acesso público ao Dia da Celebração está temporariamente em construção em `celebracao/index.html`. O endereço antigo `celebracao.html` encaminha para essa página. Os links nas páginas inicial e de formação incluem a origem para que o botão de retorno leve ao lugar de onde a pessoa veio.
 
 As seções de preparação ficam em `index.html`, dentro de `<main>`. Para reorganizá-las no futuro:
 

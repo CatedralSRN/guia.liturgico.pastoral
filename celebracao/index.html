@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16324d">
+  <meta name="color-scheme" content="light">
+  <title>Dia da Celebração em construção — Batismo das Crianças</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=rite-scripts-v1">
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="crest-bar" aria-label="Diocese e Catedral">
+        <div class="crest-slot">
+          <div class="crest-emblem">
+            <img src="../images/brasao-diocese.png" width="50" height="59" alt="Brasão da Diocese de São Raimundo Nonato">
+          </div>
+          <div class="crest-meta">
+            <span class="crest-name">Diocese de São Raimundo Nonato</span>
+          </div>
+        </div>
+        <div class="crest-slot">
+          <div class="crest-emblem">
+            <img src="../images/logo-catedral.png" width="50" height="47" alt="Logo da Catedral de São Raimundo Nonato">
+          </div>
+          <div class="crest-meta">
+            <span class="crest-name">Catedral de São Raimundo Nonato</span>
+          </div>
+        </div>
+      </div>
+      <div class="title-copy">
+        <p class="title-kicker">Guia Pastoral e Litúrgico</p>
+        <h1>Dia da Celebração</h1>
+        <p class="title-lede">Estamos organizando esta parte do guia para oferecer um roteiro claro, revisado e aprovado para a celebração do Batismo.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid construction-main">
+    <section class="construction-card" aria-labelledby="construction-title">
+      <div class="construction-art">
+        <svg viewBox="0 0 160 160" role="img" aria-labelledby="baptism-mark-title">
+          <title id="baptism-mark-title">Água batismal e cruz</title>
+          <path class="construction-drop" d="M80 17C80 17 42 61 42 91a38 38 0 0 0 76 0c0-30-38-74-38-74Z"/>
+          <path class="construction-cross" d="M80 57v49M61 76h38"/>
+          <path class="construction-ripple" d="M62 112c5 5 11 8 18 8"/>
+        </svg>
+      </div>
+      <p class="section-eyebrow">Área em construção</p>
+      <h2 id="construction-title">O roteiro da celebração está sendo preparado</h2>
+      <p class="construction-copy">Esta página será atualizada quando o roteiro estiver corrigido e aprovado.</p>
+      <a class="btn-primary construction-back" id="return-link" href="../">
+        Voltar à página inicial
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const returnLink = document.getElementById("return-link");
+    const cameFromFormation = new URLSearchParams(window.location.search).get("origem") === "formacao";
+
+    if (cameFromFormation) {
+      returnLink.href = "../formacao/";
+      returnLink.textContent = "Voltar à formação";
+    }
+  </script>
+</body>
+</html>
