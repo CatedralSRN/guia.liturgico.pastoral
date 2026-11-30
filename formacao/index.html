@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#16324d">
+  <meta name="color-scheme" content="light">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>Batismo das Crianças — Preparação Pastoral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+    <link rel="stylesheet" href="../css/styles.css?v=rite-scripts-v1">
+</head>
+<body>
+  <a class="skip-link" href="#preparacao">Ir para os Encontros de Preparação</a>
+
+  <!-- 1. CABEÇALHO E IDENTIDADE DIOCESANA/PAROQUIAL (position: static) -->
+  <header class="title-band" id="paroquia">
+    <div class="title-band-inner">
+      <!-- Identidades visuais oficiais: mantenha caminhos e textos alternativos sincronizados com os arquivos de marca. -->
+      <div class="crest-bar">
+        <div class="crest-slot">
+          <div class="crest-emblem">
+            <img src="../images/brasao-diocese.png" width="50" height="59" alt="Brasão da Diocese de São Raimundo Nonato">
+          </div>
+          <div class="crest-meta">
+            <span class="crest-name">Diocese de São Raimundo Nonato</span>
+          </div>
+        </div>
+
+        <div class="crest-slot">
+          <div class="crest-emblem">
+            <img src="../images/logo-catedral.png" width="50" height="47" alt="Logo da Catedral de São Raimundo Nonato">
+          </div>
+          <div class="crest-meta">
+            <span class="crest-name">Catedral de São Raimundo Nonato</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="title-copy">
+        <p class="title-kicker">Guia Pastoral e Litúrgico</p>
+        <h1>Batismo das Crianças</h1>
+        <p class="title-lede">
+          Informações paroquiais e caminho formativo dos dois encontros de preparação para pais, padrinhos e agentes da pastoral.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary hero-link" href="#preparacao">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Conheça os encontros
+          </a>
+          <a class="hero-text-link" href="../celebracao.html">
+            Acompanhar a celebração
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+      <blockquote class="title-scripture">
+        “Ide e ensinai todos os povos, batizando-os em nome do Pai e do Filho e do Espírito Santo.”
+        <cite>Mateus 28,19 · Ritual Romano</cite>
+      </blockquote>
+    </div>
+  </header>
+
+  <!-- NAVEGAÇÃO SUPERIOR -->
+  <nav class="top-nav" aria-label="Navegação principal">
+    <div class="top-nav-inner">
+      <div class="nav-links">
+        <a class="nav-link is-active" href="#paroquia" data-nav="paroquia">Paróquia</a>
+        <a class="nav-link" href="#preparacao" data-nav="preparacao">Encontros I e II</a>
+        <a class="nav-link" href="#simbolos" data-nav="simbolos">Símbolos</a>
+        <a class="nav-link" href="#pastoral" data-nav="pastoral">Orientações</a>
+        <a class="nav-link" href="../celebracao.html">Dia da Celebração</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- ATENDIMENTO PAROQUIAL E HORÁRIOS -->
+    <section class="section-block reveal-item" id="atendimento" aria-labelledby="heading-atendimento">
+      <div class="section-head">
+        <span class="section-eyebrow">Atendimento Paroquial e Orientações Práticas</span>
+        <h2 id="heading-atendimento">Horários de Celebração e Secretaria</h2>
+        <p>
+          Informações organizadas segundo as normas diocesanas para inscrição, preparação e celebração comunitária do Batismo.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <div class="figure-label">
+            <i data-lucide="droplets" aria-hidden="true"></i>
+            <span>Batismos</span>
+          </div>
+          <h3 class="figure-title">Celebração Comunitária</h3>
+          <ul class="clean-list">
+            <li id="display-baptism-schedule">Igreja Matriz: duas vezes ao mês, conforme calendário paroquial.</li>
+            <li>Capelas e comunidades: por ocasião das visitas pastorais do pároco.</li>
+            <li>Em perigo de morte: celebrar imediatamente e registrar depois na paróquia.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <i data-lucide="church" aria-hidden="true"></i>
+            <span>Eucaristia</span>
+          </div>
+          <h3 class="figure-title">Horários das Santas Missas</h3>
+          <ul class="clean-list">
+            <li id="display-mass-schedule">Domingo na Matriz: manhã e noite; semana conforme quadro paroquial.</li>
+            <li>A vivência dominical sustenta a fé que pais e padrinhos professam no rito.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-label">
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span>Secretaria e Contato</span>
+          </div>
+          <h3 class="figure-title">Atendimento e Documentos</h3>
+          <ul class="clean-list">
+            <li id="display-office-hours">Atendimento: segunda a sexta, horário comercial paroquial.</li>
+            <li id="display-contact">Para informações e encaminhamentos, procure a secretaria paroquial nos horários de atendimento.</li>
+            <li>Comprovante da preparação válido por 2 anos.</li>
+          </ul>
+        </article>
+      </div>
+
+    </section>
+
+
+
+    <!-- 3. CAMINHO DE PREPARAÇÃO PASTORAL (I E II ENCONTRO) -->
+    <section class="section-block reveal-item" id="preparacao" aria-labelledby="heading-preparacao">
+      <div class="section-head">
+        <span class="section-eyebrow">Catequese de Pais e Padrinhos · Metodologia Dialogal</span>
+        <h2 id="heading-preparacao">Caminho de Preparação Pastoral</h2>
+        <p>
+          Os dois encontros são conduzidos em círculo (de preferência até 20 participantes), em clima acolhedor e dialogal. Quem anima conduz a conversa e escuta as famílias sem transformar o encontro em uma aula expositiva.
+        </p>
+      </div>
+
+      <div class="encounter-wrapper">
+
+        <!-- I ENCONTRO -->
+        <article class="encounter-card" id="encontro-1">
+          <div class="encounter-header">
+            <div>
+              <span class="section-eyebrow">Primeiro Encontro</span>
+              <h3>O Batismo: dom de Deus e início da vida cristã</h3>
+              <p>Conhecer o ensinamento da Igreja sobre o Batismo e reconhecer a responsabilidade cotidiana de viver a fé recebida.</p>
+            </div>
+            <div class="encounter-badge" aria-hidden="true">01</div>
+          </div>
+
+          <div class="agenda-grid">
+            <div>
+              <span class="section-eyebrow">Roteiro de Condução</span>
+              <ol class="agenda-steps">
+                <li class="agenda-step">
+                  <div class="agenda-idx">01</div>
+                  <div>
+                    <h4>Recepção dos participantes</h4>
+                    <p>Acolher cada pessoa sem pressa, fazer o registro de presença e dispor o grupo em círculo, com o subsídio em mãos.</p>
+                  </div>
+                </li>
+                <li class="agenda-step">
+                  <div class="agenda-idx">02</div>
+                  <div>
+                    <h4>Oração inicial</h4>
+                    <p>Sobre a mesa: a Bíblia, a imagem de Nossa Senhora, flores e a vela. Ao acender a vela, proclamar Mt 18,20 e invocar o Espírito Santo.</p>
+                  </div>
+                </li>
+                <li class="agenda-step">
+                  <div class="agenda-idx">03</div>
+                  <div>
+                    <h4>Reflexões iniciais</h4>
+                    <p>Silêncio breve para agradecer e pedir perdão, refletindo por que viemos pedir o Batismo e que consciência temos de ser comunidade de discípulos.</p>
+                  </div>
+                </li>
+                <li class="agenda-step">
+                  <div class="agenda-idx">04</div>
+                  <div>
+                    <h4>Apresentação espontânea</h4>
+                    <p>O animador apresenta-se primeiro; pais e padrinhos dizem seu nome e seu vínculo com a criança, sem constrangimento.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Leitura Orante Interativa I -->
+            <div class="lectio-box">
+              <span class="section-eyebrow">Leitura Orante da Palavra</span>
+              <p class="lectio-ref">Mateus 28,16-20 · O envio dos discípulos</p>
+              <div class="lectio-tabs" role="tablist" aria-label="Movimentos da Leitura Orante I">
+                <button type="button" class="lectio-tab" role="tab" aria-selected="true" onclick="selectLectio(1, 0, this)">1. Leitura</button>
+                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 1, this)">2. Meditação</button>
+                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 2, this)">3. Oração</button>
+                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(1, 3, this)">4. Compromisso</button>
+              </div>
+              <div class="lectio-panel" id="lectio-panel-1">
+                <p><strong>O que o texto diz?</strong> Jesus ressuscitado envia os onze discípulos com toda autoridade no céu e na terra: fazer discípulos entre todas as nações, batizá-los em nome do Pai, do Filho e do Espírito Santo e ensinar tudo o que ordenou, prometendo estar conosco todos os dias.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lessons-header">
+            <h4>Temas de Reflexão (I Encontro)</h4>
+            <button type="button" class="btn-secondary" onclick="toggleAllLessons('enc1-lessons', this)">Expandir todas</button>
+          </div>
+
+          <div class="lesson-list" id="enc1-lessons">
+            <div class="lesson-item">
+              <button type="button" class="lesson-trigger" aria-expanded="true" aria-controls="e1-l1" onclick="toggleLesson(this)">
+                <span class="lesson-trigger-meta">
+                  <span class="lesson-num">Tema 1</span>
+                  <span>
+                    <strong>O ensinamento da Igreja sobre o Batismo</strong>
+                    <small>O dom gratuito da filiação divina e da vida nova em Cristo</small>
+                  </span>
+                </span>
+                <i data-lucide="chevron-down" class="lesson-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="lesson-panel" id="e1-l1">
+                <div class="lesson-prose">
+                  <p>
+                    João Batista anunciava a vinda do Messias dizendo que Ele batizaria no Espírito Santo e no fogo. Ao iniciar a nova economia da salvação, Jesus confiou aos apóstolos o Batismo definitivo em nome da Santíssima Trindade (Mt 28,18-19).
+                  </p>
+                  <p>
+                    Como recordava São João Paulo II, o rito é simples, mas o acontecimento é profundo: o Batismo elimina da alma o pecado original e comunica a graça santificante, fazendo da pessoa habitação de Deus, filha adotiva (Jo 1,12-13) e membro do Corpo de Cristo, a Igreja.
+                  </p>
+                  <div class="dialogue-prompts">
+                    <span class="dialogue-prompts-title">Para conversar em grupo</span>
+                    <ul>
+                      <li>O batismo de João Batista é igual àquele que Jesus confiou aos apóstolos?</li>
+                      <li>Quais frutos espirituais o Batismo gera na vida do batizado?</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson-item">
+              <button type="button" class="lesson-trigger" aria-expanded="false" aria-controls="e1-l2" onclick="toggleLesson(this)">
+                <span class="lesson-trigger-meta">
+                  <span class="lesson-num">Tema 2</span>
+                  <span>
+                    <strong>O Batismo no contexto da doutrina da Igreja</strong>
+                    <small>Mergulho na Páscoa de Cristo, perdão dos pecados e caminho de salvação</small>
+                  </span>
+                </span>
+                <i data-lucide="chevron-down" class="lesson-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="lesson-panel" id="e1-l2" hidden>
+                <div class="lesson-prose">
+                  <p>
+                    A palavra grega <em>baptizein</em> significa mergulhar. O mergulho na água simboliza o sepultamento na morte de Cristo e a ressurreição com Ele como nova criatura (CIC 1214). Como explicava Santo Agostinho, o Batismo de Cristo é a lavagem da água pela Palavra: sem água não há Batismo, e sem a Palavra também não.
+                  </p>
+                  <p>
+                    Pelo Batismo são perdoados o pecado original, os pecados pessoais e todas as penas do pecado (CIC 1263). Permanecem, contudo, as fragilidades humanas e a inclinação ao mal (concupiscência), deixadas para o nosso combate cristão sustentado pela graça (CIC 1264). Ele abre a iniciação cristã, que continua na Confirmação e se alimenta na Eucaristia.
+                  </p>
+                  <div class="dialogue-prompts">
+                    <span class="dialogue-prompts-title">Para conversar em grupo</span>
+                    <ul>
+                      <li>O que significa a palavra Batismo e por que ela fala de morte e vida nova?</li>
+                      <li>O Batismo livra o cristão das tentações ou o fortalece para enfrentá-las?</li>
+                      <li>Como a família mantém viva a graça batismal até a Eucaristia e a Crisma?</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="song-band">
+              <div class="song-band-icon" aria-hidden="true">
+                <i data-lucide="music" aria-hidden="true"></i>
+              </div>
+              <div>
+                <strong>Momento de Canto</strong>
+                <div>Convidar o grupo a ficar de pé para entoar um canto sobre o Batismo, a água viva ou a vida nova em Cristo antes da reflexão final.</div>
+              </div>
+            </div>
+
+            <div class="lesson-item">
+              <button type="button" class="lesson-trigger" aria-expanded="false" aria-controls="e1-l3" onclick="toggleLesson(this)">
+                <span class="lesson-trigger-meta">
+                  <span class="lesson-num">Tema 3</span>
+                  <span>
+                    <strong>Nossa responsabilidade pelo Batismo recebido</strong>
+                    <small>Educar pelo exemplo, pela oração em casa e pelo respeito às coisas sagradas</small>
+                  </span>
+                </span>
+                <i data-lucide="chevron-down" class="lesson-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="lesson-panel" id="e1-l3" hidden>
+                <div class="lesson-prose">
+                  <p>
+                    Quando pais e padrinhos pedem o Batismo para uma criança, assumem com consciência o compromisso de educá-la na fé. As crianças aprendem a rezar, a amar a Deus e a respeitar o próximo sobretudo pelo que observam no dia a dia da família: o diálogo paciente, a fidelidade entre os pais, o perdão sem agressividade e a coerência entre palavras e gestos.
+                  </p>
+                  <p>
+                    Esse cuidado concreto aparece também em pequenas escolhas: reservar tempo em casa para ensinar a criança a rezar, acompanhá-la no crescimento escolar e humano, conduzi-la à catequese paroquial na idade oportuna, ensiná-la a participar da Missa com recolhimento e respeito ao altar, e escolher seu nome com critério e carinho para que jamais seja motivo de constrangimento.
+                  </p>
+                  <div class="dialogue-prompts">
+                    <span class="dialogue-prompts-title">Para conversar em grupo</span>
+                    <ul>
+                      <li>O que a Igreja espera dos pais que pedem o Batismo para os seus filhos?</li>
+                      <li>De que maneira o exemplo cotidiano em casa forma o coração da criança?</li>
+                      <li>Quem são os primeiros responsáveis pela educação religiosa dos filhos?</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pastoral-callout" style="margin-top: var(--space-lg);">
+            <strong>Encerramento do I Encontro:</strong> Convidar o grupo a partilhar preces espontâneas a partir do que foi refletido, rezar juntos o Pai-Nosso e agradecer a presença de todos.
+          </div>
+        </article>
+
+        <!-- II ENCONTRO -->
+        <article class="encounter-card" id="encontro-2">
+          <div class="encounter-header">
+            <div>
+              <span class="section-eyebrow">Segundo Encontro</span>
+              <h3>Padrinhos, sinais da graça e vida sacramental</h3>
+              <p>Compreender a missão dos padrinhos, aprofundar os símbolos do rito e situar o Batismo junto aos demais sacramentos e à família.</p>
+            </div>
+            <div class="encounter-badge" aria-hidden="true">02</div>
+          </div>
+
+          <div class="agenda-grid">
+            <div>
+              <span class="section-eyebrow">Roteiro de Condução</span>
+              <ol class="agenda-steps">
+                <li class="agenda-step">
+                  <div class="agenda-idx">01</div>
+                  <div>
+                    <h4>Recepção e retomada</h4>
+                    <p>Acolher os participantes, registrar a presença e retomar brevemente o que mais tocou o grupo no primeiro encontro.</p>
+                  </div>
+                </li>
+                <li class="agenda-step">
+                  <div class="agenda-idx">02</div>
+                  <div>
+                    <h4>Oração inicial</h4>
+                    <p>Colocar diante de Deus as crianças, suas famílias e os padrinhos que assumirão a missão de acompanhar esta caminhada.</p>
+                  </div>
+                </li>
+                <li class="agenda-step">
+                  <div class="agenda-idx">03</div>
+                  <div>
+                    <h4>Roteiro de temas e canto</h4>
+                    <p>Refletir sobre a missão dos padrinhos e os sinais litúrgicos, intercalar um canto comunitário e concluir com os sete sacramentos e o Matrimônio.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Leitura Orante Interativa II -->
+            <div class="lectio-box">
+              <span class="section-eyebrow">Leitura Orante da Palavra</span>
+              <p class="lectio-ref">Efésios 3,14-17 · Enraizados e alicerçados no amor</p>
+              <div class="lectio-tabs" role="tablist" aria-label="Movimentos da Leitura Orante II">
+                <button type="button" class="lectio-tab" role="tab" aria-selected="true" onclick="selectLectio(2, 0, this)">1. Leitura</button>
+                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 1, this)">2. Meditação</button>
+                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 2, this)">3. Oração</button>
+                <button type="button" class="lectio-tab" role="tab" aria-selected="false" onclick="selectLectio(2, 3, this)">4. Compromisso</button>
+              </div>
+              <div class="lectio-panel" id="lectio-panel-2">
+                <p><strong>O que o texto diz?</strong> São Paulo dobra os joelhos diante do Pai, de quem toda família no céu e na terra recebe o nome, pedindo que Ele nos fortaleça interiormente pelo Espírito e que Cristo habite pela fé em nossos corações, enraizados e alicerçados no amor.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lessons-header">
+            <h4>Temas de Reflexão (II Encontro)</h4>
+            <button type="button" class="btn-secondary" onclick="toggleAllLessons('enc2-lessons', this)">Expandir todas</button>
+          </div>
+
+          <div class="lesson-list" id="enc2-lessons">
+            <div class="lesson-item">
+              <button type="button" class="lesson-trigger" aria-expanded="true" aria-controls="e2-l1" onclick="toggleLesson(this)">
+                <span class="lesson-trigger-meta">
+                  <span class="lesson-num">Tema 4</span>
+                  <span>
+                    <strong>Razões da importância dos padrinhos</strong>
+                    <small>Sete atitudes de presença, oração e testemunho ao lado da família</small>
+                  </span>
+                </span>
+                <i data-lucide="chevron-down" class="lesson-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="lesson-panel" id="e2-l1">
+                <div class="lesson-prose">
+                  <p>
+                    Ser madrinha ou padrinho é receber a confiança dos pais para caminhar junto na formação humana e cristã da criança. A missão vai muito além do dia da festa ou da entrega de presentes materiais: trata-se de permanecer próximo como apoio na fé ao longo de toda a vida.
+                  </p>
+                  <div class="attitudes-grid">
+                    <div class="attitude-tile"><span>01</span><strong>Sua vida é seu currículo</strong><p>O testemunho diário ilumina o caminho cristão do afilhado.</p></div>
+                    <div class="attitude-tile"><span>02</span><strong>O melhor presente</strong><p>Acompanhamento sincero da vida espiritual e da amizade com Jesus.</p></div>
+                    <div class="attitude-tile"><span>03</span><strong>Sem substituir os pais</strong><p>Caminhar ao lado dos pais, fortalecendo uma família unida pela fé.</p></div>
+                    <div class="attitude-tile"><span>04</span><strong>Partilhar a própria fé</strong><p>Alimentar a fé na Palavra de Deus para iluminar dúvidas e momentos difíceis.</p></div>
+                    <div class="attitude-tile"><span>05</span><strong>Praticar o que ensina</strong><p>Vivência assídua na paróquia e nos sacramentos da Igreja.</p></div>
+                    <div class="attitude-tile"><span>06</span><strong>Manter-se próximo</strong><p>Cultivar laço afetivo real, partilhando tempo e escuta com o afilhado.</p></div>
+                    <div class="attitude-tile"><span>07</span><strong>Compromisso permanente</strong><p>A missão de amor, oração e cuidado continua na juventude e na vida adulta.</p></div>
+                  </div>
+                  <div class="dialogue-prompts">
+                    <span class="dialogue-prompts-title">Para conversar em grupo</span>
+                    <ul>
+                      <li>Por que a Igreja instituiu a figura dos padrinhos no Batismo?</li>
+                      <li>Que diferença existe entre escolher padrinhos por amizade ou status e escolher alguém para uma missão na fé?</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson-item">
+              <button type="button" class="lesson-trigger" aria-expanded="false" aria-controls="e2-l2" onclick="toggleLesson(this)">
+                <span class="lesson-trigger-meta">
+                  <span class="lesson-num">Tema 5</span>
+                  <span>
+                    <strong>Teologia dos Símbolos Litúrgicos</strong>
+                    <small>Como sinais visíveis revelam e comunicam a graça invisível de Cristo</small>
+                  </span>
+                </span>
+                <i data-lucide="chevron-down" class="lesson-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="lesson-panel" id="e2-l2" hidden>
+                <div class="lesson-prose">
+                  <p>
+                    Na liturgia, o símbolo é a linguagem do mistério: ele oculta, contém, revela e comunica a ação de Deus. Água, sinal da cruz, óleos santos, veste branca e vela acesa formam uma catequese viva no próprio rito. Consulte abaixo, no Repositório Teológico, o sentido bíblico e sacramental de cada um deles.
+                  </p>
+                  <div class="symbol-reference-callout">
+                    <span class="symbol-reference-icon" aria-hidden="true">
+                      <i data-lucide="droplets"></i>
+                    </span>
+                    <div class="symbol-reference-copy">
+                      <span class="section-eyebrow">Continue a reflexão</span>
+                      <p>Explore os cinco símbolos do Batismo, os requisitos pastorais e as orientações práticas.</p>
+                    </div>
+                    <a class="btn-secondary symbol-reference-link" href="#simbolos">
+                      Abrir repositório
+                      <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                  <div class="dialogue-prompts">
+                    <span class="dialogue-prompts-title">Para conversar em grupo</span>
+                    <ul>
+                      <li>Quais símbolos do Batismo mais chamam sua atenção e por quê?</li>
+                      <li>Como explicar à criança, quando crescer, o significado de sua vela e de sua veste branca?</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="song-band">
+              <div class="song-band-icon" aria-hidden="true">
+                <i data-lucide="music" aria-hidden="true"></i>
+              </div>
+              <div>
+                <strong>Momento de Canto</strong>
+                <div>Entoar de pé um canto sobre a família cristã, o amor de Deus ou a comunhão na Igreja.</div>
+              </div>
+            </div>
+
+            <div class="lesson-item">
+              <button type="button" class="lesson-trigger" aria-expanded="false" aria-controls="e2-l3" onclick="toggleLesson(this)">
+                <span class="lesson-trigger-meta">
+                  <span class="lesson-num">Tema 6</span>
+                  <span>
+                    <strong>Os Sacramentos, o Matrimônio e a santificação da família</strong>
+                    <small>A vida cristã sustentada pela graça e a acolhida pastoral às famílias</small>
+                  </span>
+                </span>
+                <i data-lucide="chevron-down" class="lesson-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="lesson-panel" id="e2-l3" hidden>
+                <div class="lesson-prose">
+                  <p>
+                    Cristo confiou à Igreja sete sacramentos que acompanham toda a existência do cristão:
+                  </p>
+                  <div class="sacraments-grid">
+                    <div class="sacrament-group">
+                      <strong>Iniciação Cristã</strong>
+                      <span>Batismo, Confirmação (Crisma) e Eucaristia.</span>
+                    </div>
+                    <div class="sacrament-group">
+                      <strong>Sacramentos de Cura</strong>
+                      <span>Penitência e Reconciliação; Unção dos Enfermos.</span>
+                    </div>
+                    <div class="sacrament-group">
+                      <strong>Serviço da Comunhão</strong>
+                      <span>Ordem e Matrimônio.</span>
+                    </div>
+                  </div>
+                  <p>
+                    Pelo sacramento do Matrimônio, a união entre homem e mulher é elevada por Cristo à dignidade de sinal do seu amor pela Igreja, tornando o lar um lugar de cuidado mútuo, perdão e transmissão da fé. Os pais recebem a missão de abençoar seus filhos e educá-los na amizade com Cristo.
+                  </p>
+                  <div class="pastoral-callout">
+                    <strong>Orientação pastoral e canônica (Cân. 868):</strong> Todos os pais podem pedir o Batismo de seus filhos, independentemente de sua situação matrimonial. As crianças não devem ser privadas da graça batismal por causa da condição dos pais, e o Batismo jamais deve ser usado como pressão para um casamento sem liberdade. Aos casais sem impedimento, propõe-se com carinho um acompanhamento pastoral sereno para que amadureçam o desejo do Matrimônio no tempo oportuno.
+                  </div>
+                  <div class="dialogue-prompts">
+                    <span class="dialogue-prompts-title">Para conversar em grupo</span>
+                    <ul>
+                      <li>Como os sacramentos acompanham as diferentes etapas da nossa vida?</li>
+                      <li>Que atitudes ajudam a família a ser uma pequena comunidade de oração e perdão?</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pastoral-callout" style="margin-top: var(--space-lg);">
+            <strong>Encerramento do II Encontro:</strong> Concluir com preces espontâneas, rezar juntos o Pai-Nosso e convidar cada família e padrinho a assumir um gesto concreto para viver a fé com a criança após o Batismo.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. REPOSITÓRIO TEOLÓGICO DOS SÍMBOLOS -->
+    <section class="section-block reveal-item" id="simbolos" aria-labelledby="heading-simbolos">
+      <div class="section-head">
+        <span class="section-eyebrow">Repositório Teológico</span>
+        <h2 id="heading-simbolos">Símbolos da Graça e seus Sentidos</h2>
+        <p>
+          Aprofundamento nos cinco sinais do rito batismal e em seu significado na vida da família e da comunidade cristã.
+        </p>
+      </div>
+
+      <!-- Explorador de Símbolos -->
+      <div class="symbols-shell" aria-label="Explorador dos símbolos do Batismo">
+        <div class="symbol-selector" role="tablist" aria-label="Selecionar símbolo batismal">
+          <button type="button" class="symbol-btn" role="tab" aria-selected="true" data-symbol="agua" onclick="selectSymbol('agua', this)">
+            <svg class="symbol-thumb" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20 6c0 0-9 10.5-9 17.5a9 9 0 0 0 18 0C29 16.5 20 6 20 6z" />
+              <path d="M15 24c1.2 2.2 3.3 3.2 5.5 3.2" stroke-opacity="0.6" />
+            </svg>
+            <span class="symbol-btn-text">
+              <strong>1. Água Batismal</strong>
+              <span>Renascimento e libertação</span>
+            </span>
+          </button>
+
+          <button type="button" class="symbol-btn" role="tab" aria-selected="false" data-symbol="cruz" onclick="selectSymbol('cruz', this)">
+            <svg class="symbol-thumb" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20 7v26M11 16h18" />
+              <circle cx="20" cy="20" r="15" stroke-opacity="0.3" />
+            </svg>
+            <span class="symbol-btn-text">
+              <strong>2. Sinal da Cruz</strong>
+              <span>Pertença a Cristo e bênção dos pais</span>
+            </span>
+          </button>
+
+          <button type="button" class="symbol-btn" role="tab" aria-selected="false" data-symbol="oleo" onclick="selectSymbol('oleo', this)">
+            <svg class="symbol-thumb" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M16 9h8l-1.5 4h-5L16 9z" />
+              <path d="M17.5 13C14 15.5 12 19.5 12 24a8 8 0 0 0 16 0c0-4.5-2-8.5-5.5-11" />
+              <path d="M20 19v8M17 23h6" stroke-opacity="0.6" />
+            </svg>
+            <span class="symbol-btn-text">
+              <strong>3. Óleos Santos</strong>
+              <span>Catecúmenos e Santo Crisma</span>
+            </span>
+          </button>
+
+          <button type="button" class="symbol-btn" role="tab" aria-selected="false" data-symbol="veste" onclick="selectSymbol('veste', this)">
+            <svg class="symbol-thumb" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M14 9l6 3 6-3 5 5-4 4-2-2v15H15V16l-2 2-4-4 5-5z" />
+            </svg>
+            <span class="symbol-btn-text">
+              <strong>4. Veste Branca</strong>
+              <span>Nova criatura revestida de Cristo</span>
+            </span>
+          </button>
+
+          <button type="button" class="symbol-btn" role="tab" aria-selected="false" data-symbol="vela" onclick="selectSymbol('vela', this)">
+            <svg class="symbol-thumb" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20 6c-2.5 3.5-3 6 0 8.5 3-2.5 2.5-5 0-8.5z" />
+              <rect x="16" y="17" width="8" height="16" rx="1" />
+              <path d="M13 33h14" />
+            </svg>
+            <span class="symbol-btn-text">
+              <strong>5. Vela Acesa</strong>
+              <span>Luz do Círio Pascal na família</span>
+            </span>
+          </button>
+        </div>
+
+        <article class="symbol-detail-card" id="symbol-detail-card" aria-live="polite">
+          <!-- Populated dynamically on load and selection -->
+        </article>
+      </div>
+
+    </section>
+
+    <!-- 5. ORIENTAÇÕES PASTORAIS E NORMAS DIOCESANAS -->
+    <section class="section-block reveal-item pastoral-section" id="pastoral" aria-labelledby="pastoral-heading">
+      <div class="pastoral-hero">
+        <span class="pastoral-hero-icon" aria-hidden="true"><i data-lucide="heart"></i></span>
+        <div>
+          <span class="section-eyebrow">Acolhida e acompanhamento</span>
+          <h2 id="pastoral-heading">Orientações Pastorais e Normas Diocesanas</h2>
+          <p>O Batismo é graça e começo de uma caminhada de fé. Estas orientações acolhem cada família e ajudam a tornar os próximos passos mais claros.</p>
+        </div>
+      </div>
+
+      <div class="pastoral-accordions">
+        <details class="pastoral-accordion">
+          <summary>
+            <span class="pastoral-summary-title"><i data-lucide="heart" aria-hidden="true"></i>Acolhida dos Pais e Situação Matrimonial</span>
+            <i data-lucide="chevron-down" class="pastoral-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="pastoral-accordion-content">
+            <p>Todos podem procurar a paróquia para pedir o Batismo dos filhos. A situação matrimonial dos pais, por si só, não deve ser motivo de discriminação nem de pressão para o Matrimônio.</p>
+            <ul class="clean-list">
+              <li>O pedido é acompanhado com respeito, considerando o consentimento de ao menos um dos pais e a esperança fundada de educação católica, conforme o cân. 868.</li>
+              <li>Se houver uma situação particular, a família pode conversar reservadamente com o pároco. O diálogo pastoral busca apoiar a caminhada de fé, não constranger.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="pastoral-accordion">
+          <summary>
+            <span class="pastoral-summary-title"><i data-lucide="users" aria-hidden="true"></i>Quem Pode Ser Padrinho ou Madrinha?</span>
+            <i data-lucide="chevron-down" class="pastoral-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="pastoral-accordion-content">
+            <p>A missão dos padrinhos é acompanhar a criança e apoiar sua educação na fé. O cân. 874 prevê, entre os requisitos, que a pessoa:</p>
+            <ul class="clean-list">
+              <li>Tenha aptidão e intenção de assumir esse encargo e, em regra, ao menos 16 anos; há exceções previstas no próprio cânon.</li>
+              <li>Seja católica, tenha recebido a Confirmação e a Eucaristia, e leve vida coerente com a fé e com a missão que assume.</li>
+              <li>Não esteja sob pena canônica legitimamente aplicada ou declarada e não seja pai ou mãe da criança.</li>
+              <li>Converse em particular com o pároco se tiver dúvida sobre sua situação pessoal; os casos concretos devem ser tratados com discrição, sem exposição nos encontros.</li>
+            </ul>
+            <p class="pastoral-inline-note">Um cristão batizado de outra comunidade pode participar como testemunha cristã junto com um padrinho ou madrinha católico, conforme o cân. 874 §2.</p>
+          </div>
+        </details>
+
+        <details class="pastoral-accordion">
+          <summary>
+            <span class="pastoral-summary-title"><i data-lucide="calendar" aria-hidden="true"></i>Caminho Formativo por Faixa Etária</span>
+            <i data-lucide="chevron-down" class="pastoral-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="pastoral-accordion-content">
+            <ul class="clean-list pastoral-age-list">
+              <li><strong>Até 8 anos:</strong> Batismo após a preparação dos pais e padrinhos nos dois encontros paroquiais.</li>
+              <li><strong>Dos 9 aos 15 anos:</strong> Encaminhamento à catequese paroquial para uma preparação adequada e celebração dos sacramentos conforme a orientação diocesana.</li>
+              <li><strong>A partir dos 16 anos e adultos:</strong> Acompanhamento pelo catecumenato de adultos, segundo as etapas do RICA.</li>
+            </ul>
+            <p class="pastoral-inline-note">As idades e os percursos acima resumem a orientação pastoral local. A secretaria paroquial confirma o caminho indicado para cada caso.</p>
+            <p class="pastoral-danger-note"><strong>Em perigo de morte:</strong> qualquer pessoa com a intenção necessária pode batizar com água verdadeira e a fórmula trinitária. Se a criança sobreviver, procure a paróquia para os ritos complementares e o registro (cân. 861 §2).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="pastoral-practical">
+        <span class="section-eyebrow">Passos práticos</span>
+        <h3>Da inscrição à celebração</h3>
+        <ol class="pastoral-steps">
+          <li class="pastoral-step">
+            <span class="pastoral-step-number">1</span>
+            <div><h4>Inscrição na secretaria</h4><p>Leve a certidão de nascimento da criança. A equipe informa as datas e os documentos necessários.</p></div>
+          </li>
+          <li class="pastoral-step">
+            <span class="pastoral-step-number">2</span>
+            <div><h4>Encontros de preparação</h4><p>Pais e padrinhos participam dos dois encontros paroquiais. O comprovante de participação é válido por dois anos, conforme a orientação local.</p></div>
+          </li>
+          <li class="pastoral-step">
+            <span class="pastoral-step-number">3</span>
+            <div><h4>Transferência, se necessária</h4><p>Se a família pertence a outra paróquia, solicite ao pároco de origem a autorização antes de agendar a celebração.</p></div>
+          </li>
+          <li class="pastoral-step">
+            <span class="pastoral-step-number">4</span>
+            <div><h4>Celebração e registro</h4><p>Compareça na data combinada. O Batismo é registrado na paróquia onde foi celebrado.</p></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="checklist-card">
+        <div class="checklist-top">
+          <div>
+            <span class="section-eyebrow">Para o dia da celebração</span>
+            <h3>Lista de Preparação para Pais e Padrinhos</h3>
+          </div>
+          <span class="progress-readout" id="checklist-progress">0 de 6 concluídos</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-fill"></div>
+        </div>
+        <div class="checklist-items" id="checklist-items">
+          <label class="check-row">
+            <input type="checkbox" data-check-id="c1" onchange="toggleChecklistItem(this)">
+            <span class="check-row-text">
+              <strong>Certidão de nascimento e inscrição</strong>
+              <small>Apresentar os documentos solicitados pela secretaria paroquial.</small>
+            </span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check-id="c2" onchange="toggleChecklistItem(this)">
+            <span class="check-row-text">
+              <strong>Orientação sobre os padrinhos</strong>
+              <small>Conferir os requisitos do cân. 874 com a secretaria ou o pároco.</small>
+            </span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check-id="c3" onchange="toggleChecklistItem(this)">
+            <span class="check-row-text">
+              <strong>Dois encontros de preparação</strong>
+              <small>Guardar o comprovante de participação, válido por dois anos conforme a orientação local.</small>
+            </span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check-id="c4" onchange="toggleChecklistItem(this)">
+            <span class="check-row-text">
+              <strong>Veste branca</strong>
+              <small>Roupa ou manto branco, sinal da vida nova em Cristo.</small>
+            </span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check-id="c5" onchange="toggleChecklistItem(this)">
+            <span class="check-row-text">
+              <strong>Vela batismal</strong>
+              <small>Conduzida pelos padrinhos durante os ritos explicativos.</small>
+            </span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-check-id="c6" onchange="toggleChecklistItem(this)">
+            <span class="check-row-text">
+              <strong>Gesto devocional local, se previsto</strong>
+              <small>Confirme com a equipe se haverá oferta de flor a Nossa Senhora.</small>
+            </span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="resetChecklist(this)">Desmarcar lista</button>
+          <span class="status-note" id="checklist-status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="pastoral-contact">
+        <span class="pastoral-contact-icon" aria-hidden="true"><i data-lucide="phone"></i></span>
+        <h3>Precisa conversar sobre uma situação particular?</h3>
+        <p>Cada família tem sua história. A secretaria paroquial pode orientar você e encaminhar uma conversa reservada com o pároco.</p>
+        <a class="btn-primary" href="#atendimento">Ver atendimento paroquial</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ DE REFERÊNCIAS -->
+  <footer class="site-footer">
+    <h2>Fontes e Referências Pastorais</h2>
+    <p>
+      Conteúdo elaborado com base no <em>Ritual Romano — Celebração do Batismo das Crianças</em>; no <em>Catecismo da Igreja Católica</em> (especialmente nn. 1214, 1238–1244 e 1256–1264); no <em>Código de Direito Canônico</em> (cânones 849, 851, 861, 864, 867, 868 e 874); na Instrução <em>Pastoralis Actio</em> da Sagrada Congregação para a Doutrina da Fé (1980); e no subsídio pastoral <em>Curso do Batismo</em> da Diocese de São Raimundo Nonato. Antes de imprimir ou divulgar o roteiro paroquial, recomenda-se confirmar com o pároco os horários locais e procedimentos de inscrição.
+    </p>
+  </footer>
+
+  <!-- BARRA FIXADA NO RODAPÉ MOBILE -->
+  <nav class="mobile-bottom-nav mobile-bottom-nav--five" aria-label="Navegação rápida do guia">
+    <a class="mobile-nav-btn is-active" href="#paroquia" data-nav="paroquia">
+      <i data-lucide="church" aria-hidden="true"></i>
+      <span>Paróquia</span>
+    </a>
+    <a class="mobile-nav-btn" href="#preparacao" data-nav="preparacao">
+      <i data-lucide="users" aria-hidden="true"></i>
+      <span>Encontros</span>
+    </a>
+    <a class="mobile-nav-btn" href="#simbolos" data-nav="simbolos">
+      <i data-lucide="flame" aria-hidden="true"></i>
+      <span>Símbolos</span>
+    </a>
+    <a class="mobile-nav-btn" href="#pastoral" data-nav="pastoral">
+      <i data-lucide="heart" aria-hidden="true"></i>
+      <span>Normas</span>
+    </a>
+    <a class="mobile-nav-btn" href="../celebracao.html">
+      <i data-lucide="book-open" aria-hidden="true"></i>
+      <span>Celebração</span>
+    </a>
+  </nav>
+
+  <api-shim></api-shim>
+
+    <script src="../js/main.js?v=rite-scripts-v1" defer></script>
+</body>
+</html>

@@ -6,7 +6,8 @@ Página responsiva com roteiro litúrgico, encontros de preparação, símbolos 
 
 ## Estrutura
 
-- `index.html`: preparação pastoral, informações da paróquia, encontros e símbolos.
+- `index.html`: página inicial, a ser atualizada com novos textos mantendo a estrutura.
+- `formacao/index.html`: cópia atual da página de preparação pastoral, disponível em `/formacao`.
 - `celebracao.html`: roteiro passo a passo do dia da celebração.
 - `css/styles.css`: temas, tipografia, espaçamento e layouts responsivos.
 - `js/main.js`: personalização, navegação, checklist, símbolos e estados da interface.
